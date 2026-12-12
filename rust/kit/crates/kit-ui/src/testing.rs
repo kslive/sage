@@ -14,7 +14,7 @@ use objc2_app_kit::{
     NSApplication, NSApplicationActivationPolicy, NSAutoresizingMaskOptions, NSBackingStoreType, NSEventType, NSView, NSWindow,
     NSWindowStyleMask,
 };
-use objc2_core_foundation::{kCFRunLoopDefaultMode, CFRunLoop};
+use objc2_core_foundation::{kCFRunLoopDefaultMode, CFRunLoop, CFRunLoopRunResult};
 use objc2_foundation::{NSNotificationCenter, NSPoint, NSRect, NSSize};
 use objc2::runtime::AnyObject;
 use objc2_quartz_core::{CAAnimation, CALayer, CAMediaTiming};
@@ -306,7 +306,17 @@ impl Drop for TestWindow {
 pub fn pump(seconds: f64) {
     // SAFETY: the default mode constant is valid for the process lifetime.
     let mode = unsafe { kCFRunLoopDefaultMode };
-    CFRunLoop::run_in_mode(mode, seconds, false);
+    // AppKit can stop the run loop after a window or application event.
+    // A timing test must still observe the requested interval. Resume only
+    // an interrupted run, and never spin an empty run loop.
+    let start = std::time::Instant::now();
+    let mut remaining = seconds;
+    while CFRunLoop::run_in_mode(mode, remaining, false) == CFRunLoopRunResult::Stopped {
+        remaining = seconds - start.elapsed().as_secs_f64();
+        if remaining <= 0.0 || !remaining.is_finite() {
+            break;
+        }
+    }
 }
 
 /// Frame of a live host for animation strips: the host view's whole layer tree as composited right

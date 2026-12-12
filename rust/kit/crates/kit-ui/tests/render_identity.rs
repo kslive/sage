@@ -1145,8 +1145,22 @@ fn visible_rows_preserve_exact_height() {
     }
 }
 
+fn interrupted_pump_keeps_its_deadline() {
+    let fired = Rc::new(std::cell::Cell::new(false));
+    let flag = fired.clone();
+    let _stop = Timer::once(0.005, move || {
+        flag.set(true);
+        objc2_core_foundation::CFRunLoop::current().unwrap().stop();
+    });
+    let start = std::time::Instant::now();
+    kit_ui::testing::pump(0.1);
+    assert!(fired.get());
+    assert!(start.elapsed().as_millis() >= 95, "pump returned on an early stop");
+}
+
 fn main() {
-    let cases: [(&str, fn()); 27] = [
+    let cases: [(&str, fn()); 28] = [
+        ("interrupted_pump_keeps_its_deadline", interrupted_pump_keeps_its_deadline),
         ("visible_rows_preserve_exact_height", visible_rows_preserve_exact_height),
         ("live_resize_keeps_layers", live_resize_keeps_layers),
         ("plain_set_adds_no_animations", plain_set_adds_no_animations),
