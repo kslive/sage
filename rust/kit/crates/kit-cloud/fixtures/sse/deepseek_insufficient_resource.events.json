@@ -1,0 +1,13 @@
+{
+  "events": [
+    {
+      "data": "Начинаю",
+      "type": "text"
+    },
+    {
+      "data": "insufficient_system_resource",
+      "type": "abort"
+    }
+  ],
+  "result": "ok"
+}

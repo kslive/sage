@@ -1,0 +1,24 @@
+[package]
+name = "sage-dev-import"
+description = "Snapshot of the installed Sage 1.x data (read-only) and its import into the side-by-side dev build «Sage RS» (scripts/dev-import.sh, scripts/live-qa.sh)."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "sage-dev-import"
+path = "src/main.rs"
+
+[dependencies]
+kit-platform = { workspace = true }
+kit-secrets = { workspace = true }
+sage-core = { workspace = true }
+serde_json = { workspace = true }
+objc2 = { workspace = true }
+objc2-foundation = { workspace = true, features = [
+    "std", "NSArray", "NSDictionary", "NSEnumerator", "NSError", "NSObject", "NSString", "NSURL", "NSUserDefaults",
+] }
+
+[dev-dependencies]
+tempfile = { workspace = true }

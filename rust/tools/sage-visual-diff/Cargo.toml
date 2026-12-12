@@ -1,0 +1,21 @@
+[package]
+name = "sage-visual-diff"
+description = "Sage visual-diff catalog: kit-ui renders of sage-design components and screens vs SwiftUI references (tools/swiftui-ref-sage*), plus the animation harness."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "sage-visual-diff"
+path = "src/main.rs"
+
+[dependencies]
+kit-platform = { workspace = true }
+kit-ui = { workspace = true }
+kit-visual-diff = { workspace = true }
+sage-core = { workspace = true }
+sage-design = { workspace = true }
+# Screen-level catalog cases (search palette, …) render sage-app's UI modules.
+sage-app = { workspace = true }
+sage-vault = { workspace = true }

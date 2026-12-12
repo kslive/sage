@@ -1,0 +1,27 @@
+[package]
+name = "kit-llm"
+description = "Local LLM: Qwen3 on MLX, KV caches, sampling, generation, tokenizer + chat template, HF downloads."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+kit-platform = { workspace = true }
+kit-mlx = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+# Tokenizer + chat template stack proven token-identical to swift-transformers 0.1.24 + Jinja 1.3.0
+# (research/ml-stack.md §2.6). Pinned exactly.
+tokenizers = { version = "=0.23.2", default-features = false, features = ["onig"] }
+# `preserve_order`: template maps keep insertion order (tool / message dicts in the HF layout).
+minijinja = { version = "=3.1.0", features = ["json", "builtins", "loop_controls", "serde", "preserve_order"] }
+minijinja-contrib = { version = "=3.1.0", features = ["pycompat"] }
+# Ordered template maps (minijinja `preserve_order` maps are `IndexMap<Value, Value>`).
+indexmap = "2"
+unicode-segmentation = "1.12"
+regex = "1"
+libc = "0.2"
+# Integrity of Hub downloads (LFS SHA-256); same version as kit-asr / kit-updater.
+sha2 = "0.10"

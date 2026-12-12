@@ -1,0 +1,13 @@
+{
+  "events": [
+    {
+      "data": "Начало",
+      "type": "text"
+    },
+    {
+      "data": "sensitive",
+      "type": "abort"
+    }
+  ],
+  "result": "ok"
+}

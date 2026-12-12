@@ -1,0 +1,15 @@
+{
+  "engine": {"engine": "glm", "model": "glm-4.6", "display": "GLM · glm-4.6"},
+  "caps": {"native_tools": true, "grammar": false, "reasoning": true, "context_tokens": 128000, "small_model": false},
+  "event_delay_ms": 8,
+  "steps": [
+    {"events": [
+      {"reasoning": "Нужно сравнить подходы и показать код."},
+      {"text": "## Сравнение\n\n| Подход | Плюсы | Минусы |\n|---|---|---|\n"},
+      {"text": "| Кэш | быстро | память |\n| Индекс | точно | время сборки |\n\n"},
+      {"text": "Пример на Rust:\n\n```rust\nfn main() {\n    println!(\"hi\");\n}\n```\n\n"},
+      {"text": "И на Python:\n\n```python\nprint('hi')\n```\n\n"},
+      {"text": "```json\n{\"ok\": true}\n```\n\nИтого: индекс лучше для больших хранилищ."}
+    ]}
+  ]
+}

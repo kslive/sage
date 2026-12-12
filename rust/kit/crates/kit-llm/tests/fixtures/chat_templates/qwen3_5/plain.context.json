@@ -1,0 +1,1 @@
+{"messages": [{"role": "system", "content": "Ты — ассистент Sage. Отвечай по-русски.\n<workspace>vault: demo-space; folder: Work/W</workspace>"}, {"role": "user", "content": "что лежит в папке Work/W/Meetings?"}], "add_generation_prompt": true, "enable_thinking": false, "eos_token": "<|im_end|>", "pad_token": "<|endoftext|>"}

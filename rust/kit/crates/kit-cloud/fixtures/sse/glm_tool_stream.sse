@@ -1,0 +1,12 @@
+data: {"id":"20261212103000a1b2c3d4e5f6a7b8c9","created":1765500000,"model":"glm-4.6","choices":[{"index":0,"delta":{"role":"assistant","reasoning_content":"Посмотрю папку."}}]}
+
+data: {"id":"20261212103000a1b2c3d4e5f6a7b8c9","created":1765500000,"model":"glm-4.6","choices":[{"index":0,"delta":{"role":"assistant","tool_calls":[{"index":0,"id":"call_-8123456789012345678","type":"function","function":{"name":"read","arguments":""}}]}}]}
+
+data: {"id":"20261212103000a1b2c3d4e5f6a7b8c9","created":1765500000,"model":"glm-4.6","choices":[{"index":0,"delta":{"role":"assistant","tool_calls":[{"index":0,"function":{"arguments":"{\"path\": \"Work/"}}]}}]}
+
+data: {"id":"20261212103000a1b2c3d4e5f6a7b8c9","created":1765500000,"model":"glm-4.6","choices":[{"index":0,"delta":{"role":"assistant","tool_calls":[{"index":0,"function":{"arguments":"W/Meetings/2026-12-11.md\"}"}}]}}]}
+
+data: {"id":"20261212103000a1b2c3d4e5f6a7b8c9","created":1765500000,"model":"glm-4.6","choices":[{"index":0,"delta":{"role":"assistant","content":""},"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":1200,"completion_tokens":30,"total_tokens":1230,"prompt_tokens_details":{"cached_tokens":0}}}
+
+data: [DONE]
+

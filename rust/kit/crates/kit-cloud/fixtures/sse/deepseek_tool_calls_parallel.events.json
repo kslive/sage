@@ -1,0 +1,80 @@
+{
+  "events": [
+    {
+      "data": {
+        "args_fragment": "",
+        "id": "call_00_kw66qNnNto11bSfJVIdlV5Oo",
+        "index": 0,
+        "name": "list"
+      },
+      "type": "tool_call_delta"
+    },
+    {
+      "data": {
+        "args_fragment": "{\"pa",
+        "id": null,
+        "index": 0,
+        "name": null
+      },
+      "type": "tool_call_delta"
+    },
+    {
+      "data": {
+        "args_fragment": "",
+        "id": "call_01_Qm3vXr8TzP0aLk2Hc9DdE4Fg",
+        "index": 1,
+        "name": "list"
+      },
+      "type": "tool_call_delta"
+    },
+    {
+      "data": {
+        "args_fragment": "{\"path\":\"Work/U/",
+        "id": null,
+        "index": 1,
+        "name": null
+      },
+      "type": "tool_call_delta"
+    },
+    {
+      "data": {
+        "args_fragment": "th\":\"Work/W/Meetings\"}",
+        "id": null,
+        "index": 0,
+        "name": null
+      },
+      "type": "tool_call_delta"
+    },
+    {
+      "data": {
+        "args_fragment": "Meetings\"}",
+        "id": null,
+        "index": 1,
+        "name": null
+      },
+      "type": "tool_call_delta"
+    },
+    {
+      "data": {
+        "args_fragment": "{\"query\":\"встреча вчера\"}",
+        "id": "call_02_Zz9",
+        "index": 2,
+        "name": "search"
+      },
+      "type": "tool_call_delta"
+    },
+    {
+      "data": {
+        "finish": "tool_calls",
+        "usage": {
+          "cached_tokens": 2048,
+          "completion_tokens": 58,
+          "prompt_tokens": 2210,
+          "reasoning_tokens": 0
+        }
+      },
+      "type": "done"
+    }
+  ],
+  "result": "ok"
+}

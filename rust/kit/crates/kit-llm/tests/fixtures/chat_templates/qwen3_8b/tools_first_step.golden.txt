@@ -1,0 +1,26 @@
+<|im_start|>system
+Ты — ассистент Sage. Отвечай по-русски.
+<workspace>vault: demo-space; folder: Work/W</workspace>
+
+# Tools
+
+You may call one or more functions to assist with the user query.
+
+You are provided with function signatures within <tools></tools> XML tags:
+<tools>
+{"type": "function", "function": {"name": "list", "description": "List a folder of the vault: subfolders and notes with counts.", "parameters": {"properties": {"limit": {"default": 50, "description": "Max entries", "maximum": 200, "minimum": 1, "type": "integer"}, "path": {"description": "Folder path relative to the vault root; \"\" = root", "type": "string"}, "recursive": {"default": false, "type": "boolean"}}, "required": ["path"], "type": "object"}}}
+{"type": "function", "function": {"name": "search", "description": "Найти заметки по тексту.\nВозвращает пути и фрагменты.", "parameters": {"properties": {"query": {"type": "string"}, "since": {"format": "date", "type": "string"}, "sort": {"enum": ["relevance", "date"], "type": "string"}, "tags": {"items": {"type": "string"}, "type": "array"}}, "required": ["query"], "type": "object"}}}
+{"type": "function", "function": {"name": "get_context", "description": "Where am I: vault, folder, note, date.", "parameters": {"properties": {}, "type": "object"}}}
+</tools>
+
+For each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:
+<tool_call>
+{"name": <function-name>, "arguments": <args-json-object>}
+</tool_call><|im_end|>
+<|im_start|>user
+что лежит в папке Work/W/Meetings?<|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+

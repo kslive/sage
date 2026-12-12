@@ -1,0 +1,8 @@
+data: {"id":"20261212103000a1b2c3d4e5f6a7b8c9","created":1765500000,"model":"glm-4.5","choices":[{"index":0,"delta":{"role":"assistant","content":"Сейчас создам заметку."}}]}
+
+data: {"id":"20261212103000a1b2c3d4e5f6a7b8c9","created":1765500000,"model":"glm-4.5","choices":[{"index":0,"delta":{"role":"assistant","tool_calls":[{"id":"call_2026121210300001","index":0,"type":"function","function":{"name":"create","arguments":"{\"path\":\"Inbox/Идея.md\",\"content\":\"# Идея\\n\\nТекст\"}"}}]}}]}
+
+data: {"id":"20261212103000a1b2c3d4e5f6a7b8c9","created":1765500000,"model":"glm-4.5","choices":[{"index":0,"delta":{"role":"assistant","content":""},"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":700,"completion_tokens":44,"total_tokens":744,"prompt_tokens_details":{"cached_tokens":0}}}
+
+data: [DONE]
+

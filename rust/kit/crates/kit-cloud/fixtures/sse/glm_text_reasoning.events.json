@@ -1,0 +1,33 @@
+{
+  "events": [
+    {
+      "data": "Нужно",
+      "type": "reasoning"
+    },
+    {
+      "data": " ответить кратко.",
+      "type": "reasoning"
+    },
+    {
+      "data": "В папке",
+      "type": "text"
+    },
+    {
+      "data": " 3 заметки.",
+      "type": "text"
+    },
+    {
+      "data": {
+        "finish": "stop",
+        "usage": {
+          "cached_tokens": 512,
+          "completion_tokens": 25,
+          "prompt_tokens": 640,
+          "reasoning_tokens": 0
+        }
+      },
+      "type": "done"
+    }
+  ],
+  "result": "ok"
+}

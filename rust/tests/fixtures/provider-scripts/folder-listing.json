@@ -1,0 +1,17 @@
+{
+  "engine": {"engine": "deepseek", "model": "deepseek-flash", "display": "DeepSeek · deepseek-flash"},
+  "caps": {"native_tools": true, "grammar": false, "reasoning": true, "context_tokens": 128000, "small_model": false},
+  "event_delay_ms": 15,
+  "steps": [
+    {"events": [
+      {"reasoning": "Пользователь спрашивает про папку Work/W/Meetings — посмотрю её содержимое."},
+      {"tool_call": {"id": "call_1", "name": "list", "args": {"path": "Work/W/Meetings"}}}
+    ]},
+    {"events": [
+      {"text": "В папке **Work/W/Meetings** "}, {"text": "лежат заметки:\n\n"},
+      {"text": "- [11.12.2026](Work/W/Meetings/11.12.2026/)\n"},
+      {"text": "- [10.12.2026](Work/W/Meetings/10.12.2026/)\n\n"},
+      {"text": "Открыть какую-нибудь?"}
+    ]}
+  ]
+}

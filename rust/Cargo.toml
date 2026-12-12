@@ -1,0 +1,67 @@
+# Sage 2.0 — Rust workspace (docs/rust-port/specs/05-architecture.md §4).
+# The bundled Kit crates are path dependencies with their own test workspace and lockfile.
+[workspace]
+resolver = "3"
+# Tool crates are listed one by one: `tools/` also holds non-Cargo tools (swift-updater-1x).
+members = ["crates/*", "tools/sage-visual-diff", "tools/sage-dev-import", "tools/sage-qa-probe", "tools/sage-bench"]
+exclude = ["kit"]
+
+[workspace.package]
+# CFBundleShortVersionString. Must be exactly 2.0.0 for the first Rust release (OTA contract, specs/03 §5).
+version = "2.0.0"
+edition = "2024"
+rust-version = "1.100"
+publish = false
+
+[workspace.metadata.sage]
+# CFBundleVersion is stamped `date +%s` at build time (1.x scheme) and must stay > Sage 1.1.0's 1784191869.
+min-build = 1784191869
+
+[workspace.dependencies]
+sage-core = { path = "crates/sage-core" }
+sage-vault = { path = "crates/sage-vault" }
+sage-bench = { path = "tools/sage-bench" }
+sage-tools = { path = "crates/sage-tools" }
+sage-ai = { path = "crates/sage-ai" }
+sage-speech = { path = "crates/sage-speech" }
+sage-design = { path = "crates/sage-design" }
+sage-app = { path = "crates/sage-app" }
+
+kit-platform = { path = "kit/crates/kit-platform" }
+kit-ui = { path = "kit/crates/kit-ui" }
+kit-llm = { path = "kit/crates/kit-llm" }
+kit-cloud = { path = "kit/crates/kit-cloud" }
+kit-secrets = { path = "kit/crates/kit-secrets" }
+kit-asr = { path = "kit/crates/kit-asr" }
+kit-audio = { path = "kit/crates/kit-audio" }
+kit-updater = { path = "kit/crates/kit-updater" }
+kit-mcp = { path = "kit/crates/kit-mcp" }
+kit-visual-diff = { path = "kit/crates/kit-visual-diff" }
+kit-qa = { path = "kit/crates/kit-qa" }
+
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+regex = "1"
+rust-stemmers = "1.2"
+similar = "2"
+xxhash-rust = { version = "0.8", features = ["xxh3"] }
+tempfile = "3"
+uuid = { version = "1", features = ["v4"] }
+# objc2 0.6 / objc2-* 0.3 (ARCHITECTURE §1). Framework crates without default features: members list
+# exactly the classes they use (defaults link every framework a feature reaches).
+objc2 = "0.6"
+objc2-foundation = { version = "0.3", default-features = false }
+objc2-app-kit = { version = "0.3", default-features = false }
+# Chat code highlighting (SageChatView): pure-Rust regex (no onig); two-face = bat's syntax set
+# (swift/ts/toml missing from syntect's defaults).
+syntect = { version = "5.3", default-features = false, features = ["parsing", "regex-fancy"] }
+two-face = { version = "0.5.3", default-features = false, features = ["syntect-fancy"] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+# Keep the symbol table (function names in panic backtraces and crash reports); drop DWARF.
+strip = "debuginfo"
+panic = "unwind"

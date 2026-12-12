@@ -1,0 +1,109 @@
+[package]
+name = "sage-app"
+description = "Sage macOS app (Rust port of Sage 1.1.0)."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "Sage"
+path = "src/main.rs"
+
+[features]
+# `prod` = the real Sage identity (com.sage.app); default = side-by-side dev flavor "Sage RS".
+prod = []
+dev = []
+
+[dependencies]
+sage-core = { workspace = true }
+sage-vault = { workspace = true }
+sage-tools = { workspace = true }
+# `local`: the On-Mac engine (`LocalProvider` over the app's resident kit-llm `ModelHost`).
+sage-ai = { workspace = true, features = ["local"] }
+sage-speech = { workspace = true }
+sage-design = { workspace = true }
+kit-platform = { workspace = true }
+kit-ui = { workspace = true }
+kit-llm = { workspace = true }
+kit-cloud = { workspace = true }
+kit-secrets = { workspace = true }
+kit-asr = { workspace = true }
+kit-audio = { workspace = true }
+kit-updater = { workspace = true }
+kit-qa = { workspace = true }
+syntect = { workspace = true }
+two-face = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+chrono = { workspace = true }
+objc2 = { workspace = true }
+objc2-app-kit = { workspace = true, features = ["NSView", "NSResponder", "NSGraphics", "NSWindow", "NSApplication", "NSColor", "NSAppearance", "NSAlert", "NSButton", "NSControl", "NSRunningApplication"] }
+objc2-foundation = { workspace = true, features = ["NSString", "NSGeometry", "NSNotification", "NSDistributedNotificationCenter", "NSObject"] }
+block2 = "0.6"
+
+[dev-dependencies]
+# Bench report format shared by render/chat/editor/palette benches (scripts/bench.sh).
+sage-bench = { workspace = true }
+tempfile = { workspace = true }
+# first_run (W18): kit-cloud mock server for key validation, sha2 for the Hugging Face mock.
+kit-cloud = { workspace = true, features = ["mock"] }
+sha2 = "0.10"
+# search_palette guard: NSApplication active/key/window list; shell perf: scroll-view frames.
+objc2-app-kit = { workspace = true, features = ["NSApplication", "NSWindow", "NSResponder", "NSScrollView", "NSClipView"] }
+# chat_visual: transcript vs chat concept B mockups (pixel diff + side-by-sides).
+kit-visual-diff = { workspace = true }
+
+# Offscreen editor tests (W15): parked windows on the main thread (no libtest harness).
+[[test]]
+name = "editor_offscreen"
+harness = false
+
+[[test]]
+name = "editor_switch_bench"
+harness = false
+
+# Offscreen search palette interaction tests (W04 UI).
+[[test]]
+name = "search_palette"
+harness = false
+
+# Voice overlay + controller offscreen (W16): TestWindow on the main thread.
+[[test]]
+name = "voice_ui"
+harness = false
+
+# Shell offscreen interaction + perf tests (W14): parked windows on the main thread.
+[[test]]
+name = "shell"
+harness = false
+
+# Settings offscreen interaction + text-fit + tab-switch perf tests (W17): main thread.
+[[test]]
+name = "settings_interaction"
+harness = false
+
+# Chat transcript offscreen interaction tests (W11): main thread, parked windows, clipboard sink.
+[[test]]
+name = "chat_transcript"
+harness = false
+
+# Onboarding + What's New offscreen flows, layout fit, transition timing and animation strips (W18).
+[[test]]
+name = "first_run"
+harness = false
+
+# Chat panel offscreen interaction tests (W12): header, composer, dock, rail on a FakeProvider agent.
+[[test]]
+name = "chat_panel"
+harness = false
+
+# Engine switcher offscreen interaction tests (W10): segmented, model menu, footer, Settings › ИИ.
+[[test]]
+name = "engine_ui"
+harness = false
+
+# Shell wiring with the real screens (W14): engine footer, voice, live-QA verbs, rename keeps the note.
+[[test]]
+name = "shell_wiring"
+harness = false

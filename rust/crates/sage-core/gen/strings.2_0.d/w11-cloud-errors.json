@@ -1,0 +1,6 @@
+[
+ {"key": "chat.error.cloudServer", "en": "{engine} isn’t answering — a server-side error", "ru": "{engine} не отвечает — ошибка на стороне сервера", "status": "draft", "from": "W11 cloud errors", "note": "HTTP 5xx, error mid-stream, server-side abort"},
+ {"key": "chat.error.cloudContextTooLong", "en": "The chat is too long for {engine} — start a new chat", "ru": "Разговор слишком длинный для {engine} — начните новый чат", "status": "draft", "from": "W11 cloud errors"},
+ {"key": "chat.error.cloudContentFilter", "en": "{engine} stopped the answer: its content filter triggered", "ru": "{engine} прервал ответ: сработал фильтр контента", "status": "draft", "from": "W11 cloud errors"},
+ {"key": "chat.error.cloudRequest", "en": "{engine} rejected the request", "ru": "{engine} отклонил запрос", "status": "draft", "from": "W11 cloud errors", "note": "other HTTP 4xx (unknown model, invalid parameter); the API message is under «Подробности»"}
+]

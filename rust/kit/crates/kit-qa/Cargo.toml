@@ -1,0 +1,18 @@
+[package]
+name = "kit-qa"
+description = "In-process hidden live QA for kit apps: dev test hooks, the action-script runner and the generic QA verbs."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+kit-platform = { workspace = true }
+kit-ui = { workspace = true }
+objc2 = { workspace = true }
+block2 = { workspace = true }
+objc2-foundation = { workspace = true }
+objc2-app-kit = { workspace = true }
+objc2-core-foundation = { workspace = true }
+objc2-quartz-core = { workspace = true }
+serde_json = { workspace = true }

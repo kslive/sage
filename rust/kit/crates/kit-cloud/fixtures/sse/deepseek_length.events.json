@@ -1,0 +1,25 @@
+{
+  "events": [
+    {
+      "data": "Очень длинный ответ",
+      "type": "text"
+    },
+    {
+      "data": " обрезан",
+      "type": "text"
+    },
+    {
+      "data": {
+        "finish": "length",
+        "usage": {
+          "cached_tokens": 0,
+          "completion_tokens": 4096,
+          "prompt_tokens": 300,
+          "reasoning_tokens": 0
+        }
+      },
+      "type": "done"
+    }
+  ],
+  "result": "ok"
+}

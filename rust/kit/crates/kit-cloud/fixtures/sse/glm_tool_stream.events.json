@@ -1,0 +1,48 @@
+{
+  "events": [
+    {
+      "data": "Посмотрю папку.",
+      "type": "reasoning"
+    },
+    {
+      "data": {
+        "args_fragment": "",
+        "id": "call_-8123456789012345678",
+        "index": 0,
+        "name": "read"
+      },
+      "type": "tool_call_delta"
+    },
+    {
+      "data": {
+        "args_fragment": "{\"path\": \"Work/",
+        "id": null,
+        "index": 0,
+        "name": null
+      },
+      "type": "tool_call_delta"
+    },
+    {
+      "data": {
+        "args_fragment": "W/Meetings/2026-12-11.md\"}",
+        "id": null,
+        "index": 0,
+        "name": null
+      },
+      "type": "tool_call_delta"
+    },
+    {
+      "data": {
+        "finish": "tool_calls",
+        "usage": {
+          "cached_tokens": 0,
+          "completion_tokens": 30,
+          "prompt_tokens": 1200,
+          "reasoning_tokens": 0
+        }
+      },
+      "type": "done"
+    }
+  ],
+  "result": "ok"
+}

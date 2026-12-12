@@ -1,0 +1,10 @@
+<|im_start|>system
+Ты — ассистент Sage. Отвечай по-русски.
+<workspace>vault: demo-space; folder: Work/W</workspace><|im_end|>
+<|im_start|>user
+что лежит в папке Work/W/Meetings?<|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+

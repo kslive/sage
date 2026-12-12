@@ -1,0 +1,6 @@
+{
+  "engine": {"engine": "local", "model": "qwen3.5-4b", "display": "На Mac · Qwen3.5 4B"},
+  "caps": {"native_tools": true, "grammar": true, "reasoning": false, "context_tokens": 32768, "small_model": true},
+  "event_delay_ms": 20,
+  "steps": [{"events": [{"text": "Привет! "}, {"text": "Чем помочь с заметками?"}]}]
+}

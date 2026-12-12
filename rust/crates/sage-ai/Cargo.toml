@@ -1,0 +1,32 @@
+[package]
+name = "sage-ai"
+description = "Agent runtime: local (kit-llm) and cloud (kit-cloud) engines, prompts, tool loop, chat sessions, model catalog + downloads."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[features]
+default = []
+# Local tool-calling provider over kit-llm `ModelHost` (SageLocalLM's agent API).
+local = []
+
+[dependencies]
+sage-core = { workspace = true }
+sage-vault = { workspace = true }
+sage-tools = { workspace = true }
+kit-platform = { workspace = true }
+kit-cloud = { workspace = true }
+kit-llm = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+chrono = { workspace = true, features = ["serde"] }
+uuid = { workspace = true }
+unicode-normalization = "0.1"
+regex.workspace = true
+
+[dev-dependencies]
+tempfile = { workspace = true }
+kit-cloud = { workspace = true, features = ["mock"] }
+kit-secrets = { workspace = true }
+sha2 = "0.10"

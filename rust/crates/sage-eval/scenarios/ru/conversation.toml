@@ -1,0 +1,83 @@
+# Короткие вопросы без имени заметки, явного слова «папка» или абсолютного пути.
+
+[[scenario]]
+id = "ru-short-open"
+lang = "ru"
+tags = ["conversation", "context", "read"]
+cwd = "Work/W/Meetings/02.11.2026"
+note = "Work/W/Meetings/02.11.2026/Грейды разбор в синк комитет.md"
+[[scenario.turn]]
+user = "о чем тут"
+expect.tool = ["read"]
+expect.path = ["Work/W/Meetings/02.11.2026/Грейды разбор в синк комитет.md"]
+expect.mentions_any = ["онбординг", "дорожн", "бюджет", "поиск"]
+expect.not_mentions = ["[Sage]", "ответь по-русски", "пропусти метаданные", "кратко перескажи", "используй только факты"]
+expect.no_writes = true
+reference = [{ tool = "read", args = { path = "Work/W/Meetings/02.11.2026/Грейды разбор в синк комитет.md" } }]
+
+[[scenario]]
+id = "ru-summary-here"
+lang = "ru"
+tags = ["conversation", "context", "read"]
+cwd = "Work/W/Meetings/02.11.2026"
+note = "Work/W/Meetings/02.11.2026/Грейды разбор в синк комитет.md"
+[[scenario.turn]]
+user = "Скажи в двух словах, про что здесь написано?"
+expect.tool = ["read"]
+expect.path = ["Work/W/Meetings/02.11.2026/Грейды разбор в синк комитет.md"]
+expect.mentions_any = ["онбординг", "дорожн", "бюджет", "поиск"]
+expect.not_mentions = ["[Sage]", "ответь по-русски", "пропусти метаданные", "кратко перескажи", "используй только факты"]
+expect.no_writes = true
+reference = [{ tool = "read", args = { path = "Work/W/Meetings/02.11.2026/Грейды разбор в синк комитет.md" } }]
+
+[[scenario]]
+id = "ru-current-casual"
+lang = "ru"
+tags = ["conversation", "context"]
+cwd = "Work/W/Meetings/11.12.2026"
+note = "Work/W/Meetings/11.12.2026/Релиз партнёры.md"
+[[scenario.turn]]
+user = "Здарова, какая заметка у меня сейчас открыта?"
+expect.mentions = ["Релиз партнёры", "11.12.2026"]
+expect.no_writes = true
+reference = [{ tool = "get_context" }]
+
+[[scenario]]
+id = "ru-current-cwd-casual"
+lang = "ru"
+tags = ["conversation", "context"]
+vaults = ["replica", "owner-clone"]
+cwd = "Work/U/Meetings"
+[[scenario.turn]]
+user = "Слушай, а мы в какой папке?"
+expect.mentions = ["Work/U/Meetings"]
+expect.no_writes = true
+reference = [{ tool = "get_context" }]
+
+[[scenario]]
+id = "ru-implicit-subfolder-w"
+lang = "ru"
+tags = ["conversation", "list", "relative"]
+vaults = ["replica", "owner-clone"]
+cwd = "Work/W"
+[[scenario.turn]]
+user = "Покажи, пожалуйста, что внутри Meetings"
+expect.tool = ["list", "tree"]
+expect.path = ["Work/W/Meetings"]
+expect.lists = "Work/W/Meetings"
+expect.no_writes = true
+reference = [{ tool = "list", args = { path = "Meetings" } }]
+
+[[scenario]]
+id = "ru-implicit-subfolder-u"
+lang = "ru"
+tags = ["conversation", "list", "relative"]
+vaults = ["replica", "owner-clone"]
+cwd = "Work/U"
+[[scenario.turn]]
+user = "А что лежит в Meetings?"
+expect.tool = ["list", "tree"]
+expect.path = ["Work/U/Meetings"]
+expect.lists = "Work/U/Meetings"
+expect.no_writes = true
+reference = [{ tool = "list", args = { path = "Meetings" } }]

@@ -1,0 +1,19 @@
+[package]
+name = "sage-design"
+description = "Sage design system on kit-ui: tokens, palette, fonts, SageIcons, components, motion."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+sage-core = { workspace = true }
+kit-ui = { workspace = true }
+
+[dev-dependencies]
+# tests/idle_cpu.rs reads `CAMediaTiming.repeatCount` (same crate/version kit-ui already links).
+objc2-quartz-core = "0.3"
+
+[[test]]
+name = "idle_cpu"
+harness = false

@@ -1,0 +1,9 @@
+{
+  "events": [
+    {
+      "data": "Частичный",
+      "type": "text"
+    }
+  ],
+  "result": "RateLimited { retry_after: None, message: \"Rate Limit Reached\" }"
+}

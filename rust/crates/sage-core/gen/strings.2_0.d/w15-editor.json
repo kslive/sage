@@ -1,0 +1,7 @@
+[
+ {"key": "editor.toChat", "en": "To chat", "ru": "В чат", "status": "draft", "from": "W15", "note": "selection-toolbar button (specs/06 §6.4)"},
+ {"key": "editor.askInChat", "en": "Ask in chat", "ru": "Спросить в чате", "status": "draft", "from": "W15", "note": "⌘L command / menu item (specs/06 §6.4)"},
+ {"key": "slash.blkAskChat", "en": "Ask in chat", "ru": "Спросить в чате", "status": "draft", "from": "W15", "note": "slash-menu item"},
+ {"key": "editor.properties", "en": "Properties", "ru": "Свойства", "status": "draft", "from": "W15", "note": "frontmatter panel caption (1.1.0 hard-coded Russian in editor.js)"},
+ {"key": "editor.outlineToggle", "en": "Outline", "ru": "Оглавление", "status": "draft", "from": "W15", "note": "outline toggle tooltip (decision: outline = simple toggle)"}
+]

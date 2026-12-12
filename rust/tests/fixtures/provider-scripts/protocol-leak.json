@@ -1,0 +1,12 @@
+{
+  "engine": {"engine": "deepseek", "model": "deepseek-flash", "display": "DeepSeek · deepseek-flash"},
+  "caps": {"native_tools": true, "grammar": false, "reasoning": false, "context_tokens": 128000, "small_model": false},
+  "event_delay_ms": 5,
+  "steps": [
+    {"events": [
+      {"text": "<think>скрытое</think>Ответ: "},
+      {"text": "папка пуста.<｜｜DSML｜｜ calls><｜｜DSML｜｜ invoke name=\"list_folder\">"},
+      {"text": "</｜｜DSML｜｜ invoke></｜｜DSML｜｜ calls>"}
+    ]}
+  ]
+}

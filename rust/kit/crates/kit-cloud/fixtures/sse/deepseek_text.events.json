@@ -1,0 +1,29 @@
+{
+  "events": [
+    {
+      "data": "Привет",
+      "type": "text"
+    },
+    {
+      "data": "! Чем",
+      "type": "text"
+    },
+    {
+      "data": " помочь?",
+      "type": "text"
+    },
+    {
+      "data": {
+        "finish": "stop",
+        "usage": {
+          "cached_tokens": 768,
+          "completion_tokens": 6,
+          "prompt_tokens": 812,
+          "reasoning_tokens": 0
+        }
+      },
+      "type": "done"
+    }
+  ],
+  "result": "ok"
+}

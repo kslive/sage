@@ -1,0 +1,12 @@
+data: {"id":"20261212103000a1b2c3d4e5f6a7b8c9","created":1765500000,"model":"glm-5.3-flash","choices":[{"index":0,"delta":{"role":"assistant","reasoning_content":"Нужно"}}]}
+
+data: {"id":"20261212103000a1b2c3d4e5f6a7b8c9","created":1765500000,"model":"glm-5.3-flash","choices":[{"index":0,"delta":{"role":"assistant","reasoning_content":" ответить кратко."}}]}
+
+data: {"id":"20261212103000a1b2c3d4e5f6a7b8c9","created":1765500000,"model":"glm-5.3-flash","choices":[{"index":0,"delta":{"role":"assistant","content":"В папке"}}]}
+
+data: {"id":"20261212103000a1b2c3d4e5f6a7b8c9","created":1765500000,"model":"glm-5.3-flash","choices":[{"index":0,"delta":{"role":"assistant","content":" 3 заметки."}}]}
+
+data: {"id":"20261212103000a1b2c3d4e5f6a7b8c9","created":1765500000,"model":"glm-5.3-flash","choices":[{"index":0,"delta":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":{"prompt_tokens":640,"completion_tokens":25,"total_tokens":665,"prompt_tokens_details":{"cached_tokens":512}}}
+
+data: [DONE]
+
