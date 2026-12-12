@@ -1118,8 +1118,36 @@ fn text_attachment_draws_inline_icon() {
     assert!(sym.width >= 16 && ns > 40, "symbol drawn: {}×{} px, {ns} red px", sym.width, sym.height);
 }
 
+/// A stack with mixed row heights in a settings card must keep the sections
+/// below it still when the visible rows change.
+fn visible_rows_preserve_exact_height() {
+    let host = Host::new(|| {
+        let rows = (0..12).map(|i| {
+            Text::new(format!("slot {i}")).height(if i % 2 == 0 { 22.0 } else { 74.0 })
+        }).collect();
+        let card = VStack::new(rows).spacing(0.0).mount_visible_rows().id("card");
+        ScrollView::vertical(VStack::new(views![card, Text::new("next section").height(32.0)]).spacing(0.0))
+            .lazy_margin(64.0)
+            .into_view()
+    });
+    let w = TestWindow::new(&host, Size::new(380.0, 140.0));
+    w.pump(0.05);
+    for (dy, visible, hidden) in [(0.0, "slot 0", "slot 11"), (900.0, "slot 11", "slot 0"), (-900.0, "slot 0", "slot 11")] {
+        if dy != 0.0 {
+            assert!(w.driver().scroll(Point::new(190.0, 70.0), 0.0, dy));
+            w.pump(0.12);
+        }
+        let card = host.frame_of_id("card").unwrap();
+        assert_eq!(card.height(), 576.0);
+        assert_eq!(host.frame_of_text("next section").unwrap().mid_y() - card.max_y(), 16.0);
+        assert!(host.frame_of_text(visible).is_some());
+        assert!(host.frame_of_text(hidden).is_none());
+    }
+}
+
 fn main() {
-    let cases: [(&str, fn()); 26] = [
+    let cases: [(&str, fn()); 27] = [
+        ("visible_rows_preserve_exact_height", visible_rows_preserve_exact_height),
         ("live_resize_keeps_layers", live_resize_keeps_layers),
         ("plain_set_adds_no_animations", plain_set_adds_no_animations),
         ("animated_change_touches_only_changed_layers", animated_change_touches_only_changed_layers),

@@ -69,6 +69,9 @@ fn hairline() -> View {
 }
 
 fn stack_items(items: Vec<CardItem>) -> View {
+    // The local model catalogue spans multiple screens. Preserve the exact
+    // positions of the cloud fields below it, even when Qwen3 is expanded.
+    let grouped = items.iter().any(|item| matches!(item, CardItem::Sub(_)));
     let mut out = Vec::with_capacity(items.len() * 2);
     let mut separate = false;
     for item in items {
@@ -83,7 +86,9 @@ fn stack_items(items: Vec<CardItem>) -> View {
         out.push(view);
         separate = sep_after;
     }
-    VStack::new(out).alignment(HAlign::Leading).spacing(0.0).max_width_infinity()
+    let rows = VStack::new(out).alignment(HAlign::Leading).spacing(0.0);
+    let rows = if grouped { rows.mount_visible_rows() } else { rows };
+    rows.max_width_infinity()
 }
 
 /// `.card`: `bg1` fill, 1 pt `bd` border, radius 14, hairlines between rows.

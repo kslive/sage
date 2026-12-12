@@ -107,6 +107,7 @@ pub(crate) struct StackNode {
     pub spacing: Option<f64>,
     pub children: Vec<View>,
     pub lazy: bool,
+    pub mount_visible_rows: bool,
 }
 
 /// Horizontal motion of a complete document, including nested AppKit views.
@@ -484,11 +485,19 @@ pub struct VStack {
     alignment: HAlign,
     spacing: Option<f64>,
     children: Vec<View>,
+    mount_visible_rows: bool,
 }
 
 impl VStack {
     pub fn new(children: Vec<View>) -> VStack {
-        VStack { alignment: HAlign::Center, spacing: None, children }
+        VStack { alignment: HAlign::Center, spacing: None, children, mount_visible_rows: false }
+    }
+    /// Keep exact row heights, but only mount rows in the scroll view's display
+    /// window. Useful for short lists of mixed heights inside a larger form.
+    /// Outside a scroll view all rows remain mounted.
+    pub fn mount_visible_rows(mut self) -> Self {
+        self.mount_visible_rows = true;
+        self
     }
     pub fn alignment(mut self, a: HAlign) -> Self {
         self.alignment = a;
@@ -502,7 +511,10 @@ impl VStack {
 
 impl IntoView for VStack {
     fn into_view(self) -> View {
-        View::new(Node::Stack(StackNode { axis: Axis::Vertical, h_align: self.alignment, v_align: VAlign::Center, spacing: self.spacing, children: self.children, lazy: false }))
+        View::new(Node::Stack(StackNode {
+            axis: Axis::Vertical, h_align: self.alignment, v_align: VAlign::Center, spacing: self.spacing,
+            children: self.children, lazy: false, mount_visible_rows: self.mount_visible_rows,
+        }))
     }
 }
 
@@ -529,7 +541,7 @@ impl LazyVStack {
 
 impl IntoView for LazyVStack {
     fn into_view(self) -> View {
-        View::new(Node::Stack(StackNode { axis: Axis::Vertical, h_align: self.alignment, v_align: VAlign::Center, spacing: self.spacing, children: self.children, lazy: true }))
+        View::new(Node::Stack(StackNode { axis: Axis::Vertical, h_align: self.alignment, v_align: VAlign::Center, spacing: self.spacing, children: self.children, lazy: true, mount_visible_rows: true }))
     }
 }
 
@@ -556,7 +568,7 @@ impl HStack {
 
 impl IntoView for HStack {
     fn into_view(self) -> View {
-        View::new(Node::Stack(StackNode { axis: Axis::Horizontal, h_align: HAlign::Center, v_align: self.alignment, spacing: self.spacing, children: self.children, lazy: false }))
+        View::new(Node::Stack(StackNode { axis: Axis::Horizontal, h_align: HAlign::Center, v_align: self.alignment, spacing: self.spacing, children: self.children, lazy: false, mount_visible_rows: false }))
     }
 }
 

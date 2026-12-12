@@ -1225,7 +1225,7 @@ impl<'a> LayoutCx<'a> {
                 for (i, (k, cv)) in ch.iter().enumerate() {
                     let (rr, cp) = rects[i];
                     let cr = rr.offset(r.origin.x, r.origin.y);
-                    if s.lazy {
+                    if s.mount_visible_rows && (s.lazy || ctx.window.is_some()) {
                         // SwiftUI `LazyVStack` inside a scroll view: only rows near the visible
                         // window are built; the rest keep their measured slot.
                         if let Some(win) = ctx.window
