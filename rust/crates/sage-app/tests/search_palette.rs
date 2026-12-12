@@ -188,6 +188,7 @@ fn main() {
     assert!(t.host.frame_of_text("RECENT").is_some());
     wait_until("recents", || titles(&t.palette) == ["b", "a"]);
     assert!(t.host.frame_of_text("Ask the local AI across all notes").is_some(), "ask row (empty query)");
+    let recent_footer = t.center_of("Ask the local AI across all notes").y;
     t.ok("open_recents_focus_fade");
 
     // Keep the list in place while the first query runs. A prepared recent
@@ -199,6 +200,7 @@ fn main() {
     assert!(t.palette.is_open() && t.take_log().is_empty());
     t.host.render_now();
     assert!(t.host.frame_of_text("SEARCHING…").is_some(), "{:?}", t.host.texts().iter().map(|x| &x.0).collect::<Vec<_>>());
+    assert!((recent_footer - t.center_of("Ask Sage: «git»").y).abs() <= 1.0, "ask row jumped on first input");
     wait_until("results", || !t.palette.is_loading());
     assert_eq!(titles(&t.palette), ["a"]);
     assert!(t.host.frame_of_text("RESULTS").is_some());

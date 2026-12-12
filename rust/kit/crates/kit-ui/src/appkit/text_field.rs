@@ -37,6 +37,7 @@ pub const FIELD_INSET_X: f64 = 2.0;
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum TextFieldStyle {
     Plain,
+    Search,
     Secure,
 }
 
@@ -80,6 +81,7 @@ pub struct FieldIvars {
     /// The string the field shows (last set by `update` or typed): renders compare the binding
     /// with it instead of reading `stringValue` (a field-editor round trip, ~0.1 ms per render).
     shown: RefCell<String>,
+    search_editor: std::cell::OnceCell<Retained<NSTextView>>,
 }
 
 define_class!(
@@ -106,7 +108,13 @@ define_class!(
             contain("FieldDelegate.controlTextDidChange", || {
                 let Some(field) = n.object() else { return };
                 let Ok(field) = field.downcast::<NSTextField>() else { return };
-                let value = field.stringValue().to_string();
+                // While editing a query the dedicated editor owns the
+                // current text. Reading the cell again synchronizes AppKit's
+                // selection and layout on every character.
+                let value = match self.ivars().search_editor.get() {
+                    Some(editor) if field.currentEditor().is_some() => editor.string().to_string(),
+                    _ => field.stringValue().to_string(),
+                };
                 value.clone_into(&mut self.ivars().shown.borrow_mut());
                 let binding = self.ivars().text.try_borrow().ok().and_then(|b| b.clone());
                 if let Some(b) = binding {
@@ -160,7 +168,12 @@ pub fn command_key(command: Sel) -> Option<Key> {
 
 impl FieldDelegate {
     fn new() -> Retained<FieldDelegate> {
-        let this = FieldDelegate::alloc(mtm()).set_ivars(FieldIvars { text: RefCell::new(None), cx: RefCell::new(NativeCx::default()), shown: RefCell::new(String::new()) });
+        let this = FieldDelegate::alloc(mtm()).set_ivars(FieldIvars {
+            text: RefCell::new(None),
+            cx: RefCell::new(NativeCx::default()),
+            shown: RefCell::new(String::new()),
+            search_editor: Default::default(),
+        });
         // SAFETY: NSObject's designated initializer.
         unsafe { msg_send![super(this), init] }
     }
@@ -199,12 +212,56 @@ pub fn field_line_height(font: &Font) -> f64 {
     h
 }
 
+define_class!(
+    // Keep the search editor local to its field. A short query only
+    // needs a single line of layout, without a document's text services.
+    #[unsafe(super(objc2_app_kit::NSTextFieldCell, objc2_app_kit::NSActionCell, objc2_app_kit::NSCell, NSObject))]
+    #[thread_kind = MainThreadOnly]
+    #[name = "KitUISearchCell"]
+    struct SearchCell;
+
+    impl SearchCell {
+        #[unsafe(method_id(fieldEditorForView:))]
+        fn editor(&self, control: &NSView) -> Option<Retained<NSTextView>> {
+            control.downcast_ref::<NSTextField>().and_then(delegate_of).map(|delegate| {
+                delegate.ivars().search_editor.get_or_init(Self::make_editor).clone()
+            })
+        }
+    }
+);
+
+impl SearchCell {
+    fn make_editor() -> Retained<NSTextView> {
+        let editor = NSTextView::textViewUsingTextLayoutManager(false, mtm());
+        editor.setFieldEditor(true);
+        editor.setRichText(false);
+        editor.setUsesFontPanel(false);
+        editor.setUsesRuler(false);
+        editor.setUsesFindBar(false);
+        editor.setAllowsUndo(true);
+        editor.setAutomaticLinkDetectionEnabled(false);
+        editor.setAutomaticDataDetectionEnabled(false);
+        editor.setAutomaticSpellingCorrectionEnabled(false);
+        editor.setAutomaticTextCompletionEnabled(false);
+        editor.setAutomaticTextReplacementEnabled(false);
+        editor.setAutomaticQuoteSubstitutionEnabled(false);
+        editor.setAutomaticDashSubstitutionEnabled(false);
+        editor.setContinuousSpellCheckingEnabled(false);
+        editor
+    }
+}
+
 fn make_field(style: TextFieldStyle) -> Retained<NSTextField> {
     let mtm = mtm();
     let field: Retained<NSTextField> = match style {
-        TextFieldStyle::Plain => NSTextField::new(mtm),
+        TextFieldStyle::Plain | TextFieldStyle::Search => NSTextField::new(mtm),
         TextFieldStyle::Secure => Retained::into_super(NSSecureTextField::new(mtm)),
     };
+    if style == TextFieldStyle::Search {
+        // SAFETY: NSTextFieldCell's text initializer, called on the main thread.
+        let cell: Retained<SearchCell> = unsafe { msg_send![SearchCell::alloc(mtm), initTextCell: &*NSString::from_str("")] };
+        field.setCell(Some(&cell));
+    }
     field.setBezeled(false);
     field.setBordered(false);
     field.setDrawsBackground(false);
@@ -212,6 +269,14 @@ fn make_field(style: TextFieldStyle) -> Retained<NSTextField> {
     field.setEditable(true);
     field.setSelectable(true);
     field.setLineBreakMode(NSLineBreakMode::ByClipping);
+    if style == TextFieldStyle::Search {
+        // A query is one literal line. Keep native selection, marked text
+        // and undo, without competing with the palette's own suggestions.
+        field.setAutomaticTextCompletionEnabled(false);
+        if let Some(cell) = field.cell() {
+            cell.setUsesSingleLineMode(true);
+        }
+    }
     if let Some(cell) = field.cell() {
         cell.setScrollable(true);
         cell.setWraps(false);
@@ -242,6 +307,7 @@ impl NativeSpec for FieldSpec {
     fn kind(&self) -> &'static str {
         match self.style {
             TextFieldStyle::Plain => "kit.textfield.plain",
+            TextFieldStyle::Search => "kit.textfield.search",
             TextFieldStyle::Secure => "kit.securefield.plain",
         }
     }
@@ -360,6 +426,11 @@ fn placeholder_width(s: &str, font: &Font) -> f64 {
 pub struct TextField;
 
 impl TextField {
+    /// A single-line query field with results supplied by the app.
+    pub fn search(placeholder: &str, text: Binding<String>) -> View {
+        NativeView::new(Rc::new(FieldSpec { style: TextFieldStyle::Search, placeholder: placeholder.into(), text }))
+    }
+
     #[allow(clippy::new_ret_no_self)]
     pub fn new(placeholder: &str, text: Binding<String>) -> View {
         NativeView::new(Rc::new(FieldSpec { style: TextFieldStyle::Plain, placeholder: placeholder.into(), text }))

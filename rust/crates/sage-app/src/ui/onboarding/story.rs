@@ -17,12 +17,12 @@ pub(super) struct Exchange {
 }
 
 impl Exchange {
-    pub fn for_selection(cx: &Cx, model: &str) -> Exchange {
+    pub fn for_selection(cx: &Cx, step: Step, model: &str) -> Exchange {
         let f = cx.ctl.flow();
         let text = |k| cx.t(k).to_owned();
         let prompt = || f.folder.as_ref().map_or_else(|| text(Key::ObExampleQVault), |i| i.question(cx.lang));
         let mut lookup = None;
-        let (question, answer, draft) = match f.step {
+        let (question, answer, draft) = match step {
             Step::Language => (text(Key::ObPvLanguageQ), text(Key::ObPvLanguageA), text(Key::ObPvFolderQ)),
             Step::Folder if f.scanning => (text(Key::ObPvInsideQ), text(Key::ObPvScanning), text(Key::ObPvInsideQ)),
             Step::Folder => match &f.folder {

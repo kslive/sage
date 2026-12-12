@@ -47,8 +47,13 @@ pub(super) fn pane(cx: &Cx, step: Step) -> View {
         let motion = cx.ctl.motion();
         let shown = scope.state(|| !motion);
         let en = En { motion, first: generation == 0, shown: shown.get(), direction: f64::from(cx.ctl.flow().dir) };
-        content(&cx, step, &en)
-            .on_appear(move || { if !shown.get() { shown.set(true); } })
+        let ctl = cx.ctl.clone();
+        content(&cx, step, &en).on_appear(move || {
+            if !shown.get() && ctl.pane_gen() == generation {
+                ctl.0.appeared_gen.set(Some(generation));
+                shown.set(true);
+            }
+        })
     })
     .fixed_size_axes(false, true)
     .transition(Transition::identity().insertion_only())
@@ -241,6 +246,11 @@ fn appear_choice() -> Transition {
         .animation(Animation::ease_out(0.20))
 }
 
+pub(super) fn measure_ai(cx: &Cx, env: &Env, width: f64) {
+    let form = ai(cx, &En { motion: false, first: false, shown: true, direction: 1.0 });
+    kit_ui::layout::measure_view(&form, env, kit_ui::geometry::Proposal::new(Some(width), None));
+}
+
 fn ai(cx: &Cx, en: &En) -> View {
     let engine = cx.ctl.flow().engine;
     let mut rows = vec![
@@ -248,16 +258,16 @@ fn ai(cx: &Cx, en: &En) -> View {
         gap(8.0),
         en.row(1, sub(cx, cx.t(Key::ObAiSub))),
         gap(18.0),
-        en.row(2, engine_switcher(cx, engine)),
-        gap(14.0),
     ];
-    // The stage already reserves the list's height. Mount the choices in
-    // the existing on_appear pass so the first frame only needs to lay
-    // out the heading and switcher alongside the new chat example. There
-    // is no timer, and Reduce Motion builds the entire form immediately.
+    // The form already reserves its full height. The heading and chat
+    // arrive first. Mount the selector, choices and model metrics together
+    // on appearance, or synchronously with Reduce Motion.
     if !en.shown {
         return column(rows);
     }
+    let switcher = engine_switcher(cx, engine);
+    rows.push(if en.motion { switcher.transition(appear_choice()) } else { switcher });
+    rows.push(gap(14.0));
     // Give each provider its own field/list identity. The selector and
     // heading remain in place when the size of the form below them changes.
     let mut options = Vec::new();

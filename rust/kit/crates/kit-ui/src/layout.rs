@@ -22,6 +22,16 @@ use crate::state::{Scope, ScopeStore};
 use crate::text::{layout_text, TextLayout, TextStyle};
 use crate::view::{ButtonStyle, CoordinateSpace, FrameSpec, ImageSource, Modifier, Node, StackNode, View};
 
+/// Measure a proposed view using temporary state. No layers, native views
+/// or lifecycle callbacks are installed. As in a normal size pass, view
+/// builders run on the main thread and must be free of side effects.
+pub fn measure_view(view: &View, env: &Env, proposal: Proposal) -> Size {
+    let mut scopes = ScopeStore::default();
+    let values = HashMap::new();
+    let mut cx = LayoutCx::new(&mut scopes, &values, None, env.display_scale);
+    cx.size(view, 1, &Rc::new(env.clone()), proposal)
+}
+
 /// SwiftUI `GeometryProxy`.
 #[derive(Clone, Debug)]
 pub struct GeometryProxy {

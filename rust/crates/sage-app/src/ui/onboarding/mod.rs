@@ -124,6 +124,8 @@ pub(crate) struct Inner {
     flow: RefCell<Flow>,
     /// Pane generation (identity of the current step pane).
     pane_gen: Cell<u64>,
+    /// Only mount the supplementary model metrics once the new form is on screen.
+    appeared_gen: Cell<Option<u64>>,
     handoff: Cell<bool>,
     handoff_timer: RefCell<Option<Timer>>,
     first_prompt: RefCell<Option<String>>,
@@ -189,6 +191,7 @@ impl Ctl {
             on_finish,
             flow: RefCell::new(flow),
             pane_gen: Cell::new(0),
+            appeared_gen: Cell::new(None),
             handoff: Cell::new(false),
             handoff_timer: RefCell::new(None),
             first_prompt: RefCell::new(None),
@@ -636,7 +639,8 @@ fn body(ctl: &Ctl, win: Size, entered: bool) -> View {
 
     // Do not resize a rasterized conversation into a full window during
     // hand-off. Keep glyphs at 1:1 and let the real shell take over.
-    let pv = preview::preview(&cx, preview_size, handoff)
+    let step = ctl.flow().step;
+    let pv = preview::preview(&cx, preview_size, step, handoff)
         .frame(FrameSpec::fixed(preview_size.width, preview_size.height))
         .clip_shape(RoundedRectangle::new(12.0))
         .overlay(RoundedRectangle::new(12.0).stroke_border(p.bd2, 1.0))
@@ -656,12 +660,33 @@ fn body(ctl: &Ctl, win: Size, entered: bool) -> View {
         pv
     };
 
-    let details = preview::model_details(&cx, preview_size.width)
-        .map(|v| v.offset(origin.x, origin.y + preview_size.height + 22.0));
+    let details = if !motion || ctl.0.appeared_gen.get() == Some(ctl.pane_gen()) {
+        preview::model_details(&cx, preview_size.width)
+            .map(|v| v.offset(origin.x, origin.y + preview_size.height + 22.0))
+    } else {
+        None
+    };
+    let scan = (step == Step::Folder && ctl.flow().folder.is_some() && !ctl.flow().scanning)
+        .then(|| ctl.0.scan_gen.get());
+    let key = ctl.0.key;
     ZStack::new(views![right, left, pv.allows_hit_testing(false), details])
         .alignment(Alignment::TOP_LEADING)
         .frame(FrameSpec::fixed(win.width, win.height).alignment(Alignment::TOP_LEADING))
         .background(p.bg)
+        .on_change(scan, move || {
+            // After a folder scan, shape the upcoming text while the user
+            // reviews the selection. Never mount a second form or advance
+            // state. Skip stale work if the selection changes or we leave.
+            let Some(scan) = scan else { return };
+            run_on_main(move || with_ctl(key, |ctl| {
+                if ctl.0.scan_gen.get() != scan || ctl.flow().step != Step::Folder { return; }
+                let cx = Cx { ctl: ctl.clone(), p: palette(), lang: ctl.flow().lang };
+                let env = Env::new(if cx.p.is_dark { ColorScheme::Dark } else { ColorScheme::Light });
+                let pv = preview::preview(&cx, preview_size, Step::Ai, false);
+                kit_ui::layout::measure_view(&pv, &env, kit_ui::geometry::Proposal::size(preview_size));
+                steps::measure_ai(&cx, &env, lw - if win.height <= 680.0 { 58.0 } else { 88.0 });
+            }));
+        })
 }
 
 fn left_panel(cx: &Cx, lw: f64, h: f64, entered: bool) -> View {

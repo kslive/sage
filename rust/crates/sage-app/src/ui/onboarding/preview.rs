@@ -81,14 +81,13 @@ pub(super) fn model_details(cx: &Cx, width: f64) -> Option<View> {
 }
 
 /// Use native font sizes and fixed header and composer frames throughout.
-pub fn preview(cx: &Cx, size: Size, handoff: bool) -> View {
+pub fn preview(cx: &Cx, size: Size, step: Step, handoff: bool) -> View {
     let p = cx.p;
     let narrow = size.width < 540.0;
     let side_width = (size.width * 0.33).round().clamp(128.0, 224.0);
     let inset = if narrow { 10.0 } else { 18.0 };
     let motion = cx.ctl.motion();
     let f = cx.ctl.flow();
-    let step = f.step;
     let ready = step == Step::Setup && f.is_ready();
     let folder = if step >= Step::Folder { f.folder.clone() } else { None };
     let example = step >= Step::Ai && folder.is_some();
@@ -245,7 +244,7 @@ pub fn preview(cx: &Cx, size: Size, handoff: bool) -> View {
     .overlay_aligned(Rectangle::new().fill(p.bd).frame(FrameSpec::new().height(1.0)), Alignment::BOTTOM)
     .id("ob.head");
 
-    let exchange = super::story::Exchange::for_selection(cx, &model_name);
+    let exchange = super::story::Exchange::for_selection(cx, step, &model_name);
     let body = exchange.thread(cx, narrow, inset);
 
     let scope_chip = HStack::new(views![

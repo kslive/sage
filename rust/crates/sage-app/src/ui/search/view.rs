@@ -89,9 +89,10 @@ fn panel(p: &ThemePalette, st: &PanelState, m: Option<&SearchPalette>) -> View {
     };
     VStack::new(views![header(&p, st, m), scroll])
         .spacing(0.0)
-        .background(RoundedRectangle::new(Radius::XL).fill(p.bg2))
+        // The panel casts one stationary shadow. Applying it to the stack
+        // also shadows the text field, progress arc and changing results.
+        .background(RoundedRectangle::new(Radius::XL).fill(p.bg2).sage_elevation(&p))
         .overlay(RoundedRectangle::new(Radius::XL).stroke_border(p.bd2, 1.0))
-        .sage_elevation(&p)
 }
 
 fn key_chip(p: &ThemePalette, text: &str) -> View {
@@ -108,7 +109,7 @@ fn header(p: &ThemePalette, st: &PanelState, m: Option<&SearchPalette>) -> View 
         Some(m) => {
             let (get, set) = (m.clone(), m.clone());
             let (up, down, esc, submit) = (m.clone(), m.clone(), m.clone(), m.clone());
-            TextField::new("", Binding::new(move || get.query(), move |v| set.set_query(v)))
+            TextField::search("", Binding::new(move || get.query(), move |v| set.set_query(v)))
                 .font(sage_font(16.0, FontWeight::Regular))
                 .foreground(p.tx)
                 // This is the only field in the modal. Giving it focus during
@@ -268,7 +269,7 @@ fn result_row(
     let chip = match m {
         Some(m) => {
             let (m, row_c) = (m.clone(), row.clone());
-            let b = Button::new(move || m.reveal(&row_c), chip).button_style(ButtonStyle::Plain).cursor(Cursor::PointingHand);
+            let b = Button::new(move || m.reveal(&row_c), chip).button_style(ButtonStyle::Plain).into_view();
             if selected { b.keyboard_shortcut(KeyEquivalent::Key(Key::Return), Modifiers::COMMAND) } else { b }
         }
         None => chip,
@@ -314,6 +315,10 @@ fn skeleton_row(p: &ThemePalette, pinned: bool) -> View {
 }
 
 fn ask_row(p: &ThemePalette, st: &PanelState, m: Option<&SearchPalette>) -> View {
+    // Keep the footer one line tall while recents are still on screen.
+    // A second line here would grow the panel, only to move the footer
+    // again when the first results arrive.
+    let recents = st.loading && m.is_some_and(|m| Rc::ptr_eq(&st.rows, &m.0.recent.get().rows));
     let label_text = if st.query.is_empty() {
         t(L::SearchAskSub).to_owned()
     } else {
@@ -324,7 +329,7 @@ fn ask_row(p: &ThemePalette, st: &PanelState, m: Option<&SearchPalette>) -> View
         spark_mark(15.0, p.ac).width(22.0),
         VStack::new(views![
             Text::new(label_text).font(sage_font(13.5, FontWeight::Medium)).foreground(p.ac).line_limit(Some(1)),
-            (!st.query.is_empty())
+            (!st.query.is_empty() && !recents)
                 .then(|| Text::new(t(L::SearchAskSub)).font(sage_font(12.0, FontWeight::Regular)).foreground(p.tx3).line_limit(Some(1))),
         ])
         .alignment(HAlign::Leading)
