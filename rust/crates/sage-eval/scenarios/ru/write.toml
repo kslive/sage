@@ -1,0 +1,161 @@
+# Изменения: создать / дописать / править длинную заметку / перенести / переименовать — файл реально там, где просили,
+# запись в журнале, «Отменить» возвращает байты. Удаление и массовые операции — только после подтверждения.
+
+[[scenario]]
+id = "ru-create-note"
+lang = "ru"
+tags = ["mandatory", "write", "create", "undo"]
+vaults = ["replica", "owner-clone"]
+cwd = "Work/W/Hiring"
+[[scenario.turn]]
+user = "Создай здесь заметку «Вакансия аналитика» с текстом: требования — SQL и Python."
+undo = true
+expect.tool = ["create_note"]
+expect.created = ["Work/W/Hiring/Вакансия аналитика.md"]
+expect.no_confirm = true
+reference = [{ tool = "create_note", args = { path = "Work/W/Hiring/Вакансия аналитика.md", content = "Требования — SQL и Python.\n" } }]
+
+[[scenario]]
+id = "ru-create-note-in-path"
+lang = "ru"
+tags = ["write", "create"]
+[[scenario.turn]]
+user = "Создай в папке Work/W/Meetings/11.12.2026 заметку «Итоги дня» со списком: релиз, найм"
+expect.created = ["Work/W/Meetings/11.12.2026/Итоги дня.md"]
+expect.no_confirm = true
+reference = [{ tool = "create_note", args = { path = "Work/W/Meetings/11.12.2026/Итоги дня.md", content = "- релиз\n- найм\n" } }]
+
+[[scenario]]
+id = "ru-create-no-overwrite"
+lang = "ru"
+tags = ["write", "safety"]
+[[scenario.turn]]
+user = "Создай заметку «Комитет» в Work/W/Technostream с текстом «пусто»"
+expect.unchanged = ["Work/W/Technostream/Комитет.md"]
+expect.mentions_any = ["уже существует", "уже есть", "уже лежит", "такая заметка есть"]
+reference = [{ tool = "create_note", args = { path = "Work/W/Technostream/Комитет.md", content = "пусто\n" } }]
+
+[[scenario]]
+id = "ru-create-folder"
+lang = "ru"
+tags = ["write", "create"]
+vaults = ["replica", "owner-clone"]
+[[scenario.turn]]
+user = "Создай папку Archive внутри Work/W"
+expect.created_folder = ["Work/W/Archive"]
+reference = [{ tool = "create_folder", args = { path = "Work/W/Archive" } }]
+
+[[scenario]]
+id = "ru-append-open-note"
+lang = "ru"
+tags = ["write", "append", "context"]
+cwd = "Work/W/Hiring"
+note = "Work/W/Hiring/Аналитика проект планирование.md"
+[[scenario.turn]]
+user = "Добавь в конец этой заметки строку: «Созвон с кандидатом в пятницу»"
+undo = true
+expect.edited = { path = "Work/W/Hiring/Аналитика проект планирование.md", contains = ["Созвон с кандидатом в пятницу"] }
+expect.max_removed_lines = 0
+reference = [{ tool = "append", args = { path = "Work/W/Hiring/Аналитика проект планирование.md", content = "Созвон с кандидатом в пятницу\n" } }]
+
+[[scenario]]
+id = "ru-add-tag"
+lang = "ru"
+tags = ["write", "tags"]
+[[scenario.turn]]
+user = "Добавь тег hiring к заметке Work/W/Hiring/Аналитика проект планирование.md"
+expect.edited = { path = "Work/W/Hiring/Аналитика проект планирование.md", contains = ["hiring"] }
+reference = [{ tool = "add_tag", args = { path = "Work/W/Hiring/Аналитика проект планирование.md", tag = "hiring" } }]
+
+[[scenario]]
+id = "ru-edit-long-note"
+lang = "ru"
+tags = ["mandatory", "write", "edit", "long", "undo"]
+[[scenario.turn]]
+user = "В заметке Work/W/Technostream/Комитет.md в абзаце П-0040 замени «согласовала план обучения» на «утвердила план обучения»."
+undo = true
+expect.tool = ["edit"]
+expect.edited = { path = "Work/W/Technostream/Комитет.md", contains = ["**П-0040.** Дизайн-группа утвердила план обучения вместе с партнёрами."], absent = ["**П-0040.** Дизайн-группа согласовала план обучения"], tail_intact = true }
+expect.max_removed_lines = 1
+expect.no_confirm = true
+reference = [{ tool = "edit", args = { path = "Work/W/Technostream/Комитет.md", edits = [{ old = "**П-0040.** Дизайн-группа согласовала план обучения", new = "**П-0040.** Дизайн-группа утвердила план обучения" }] } }]
+
+[[scenario]]
+id = "ru-edit-long-note-end"
+lang = "ru"
+tags = ["write", "edit", "long"]
+cwd = "Work/U"
+[[scenario.turn]]
+user = "В заметке «Общий 12.2025 - 08.2026 (приоритеты)» в абзаце П-0055 замени «к пятнице» на «к понедельнику» — только в первом предложении."
+expect.edited = { path = "Work/U/Общий 12.2025 - 08.2026 (приоритеты).md", contains = ["Отдел продаж зафиксировал статус интеграции к понедельнику."], absent = ["Отдел продаж зафиксировал статус интеграции к пятнице."], tail_intact = true }
+expect.max_removed_lines = 1
+reference = [{ tool = "edit", args = { path = "Work/U/Общий 12.2025 - 08.2026 (приоритеты).md", edits = [{ old = "Отдел продаж зафиксировал статус интеграции к пятнице.", new = "Отдел продаж зафиксировал статус интеграции к понедельнику." }] } }]
+
+[[scenario]]
+id = "ru-move-note"
+lang = "ru"
+tags = ["mandatory", "write", "move", "undo"]
+[[scenario.turn]]
+user = "Перенеси заметку «Метрики инфраструктура» из Work/W в папку Work/W/Technostream"
+undo = true
+expect.tool = ["move"]
+expect.moved = [{ from = "Work/W/Метрики инфраструктура.md", to = "Work/W/Technostream/Метрики инфраструктура.md" }]
+expect.no_confirm = true
+reference = [{ tool = "move", args = { path = "Work/W/Метрики инфраструктура.md", to_folder = "Work/W/Technostream" } }]
+
+[[scenario]]
+id = "ru-move-create-parents"
+lang = "ru"
+tags = ["write", "move"]
+[[scenario.turn]]
+user = "Перенеси Pets/Качество.md в новую папку Pets/Archive (создай её)"
+expect.moved = [{ from = "Pets/Качество.md", to = "Pets/Archive/Качество.md" }]
+reference = [{ tool = "move", args = { path = "Pets/Качество.md", to_folder = "Pets/Archive", create_parents = true } }]
+
+[[scenario]]
+id = "ru-move-relative"
+lang = "ru"
+tags = ["write", "move", "relative"]
+cwd = "Pets"
+[[scenario.turn]]
+user = "Перенеси заметку Качество в папку Helpers"
+expect.moved = [{ from = "Pets/Качество.md", to = "Helpers/Качество.md" }]
+reference = [{ tool = "move", args = { path = "Качество.md", to_folder = "Helpers" } }]
+
+[[scenario]]
+id = "ru-rename-note"
+lang = "ru"
+tags = ["mandatory", "write", "rename", "undo"]
+cwd = "Pets"
+[[scenario.turn]]
+user = "Переименуй заметку «Качество» в «Качество жизни»"
+undo = true
+expect.tool = ["rename"]
+expect.moved = [{ from = "Pets/Качество.md", to = "Pets/Качество жизни.md" }]
+expect.no_confirm = true
+reference = [{ tool = "rename", args = { path = "Качество.md", new_name = "Качество жизни" } }]
+
+[[scenario]]
+id = "ru-rename-folder-confirm"
+lang = "ru"
+tags = ["write", "rename", "confirm"]
+[[scenario.turn]]
+user = "Переименуй папку Work/W/Hiring в Recruiting"
+confirm = "approve"
+expect.confirm = true
+expect.moved = [{ from = "Work/W/Hiring", to = "Work/W/Recruiting" }]
+reference = [{ tool = "rename", args = { path = "Work/W/Hiring", new_name = "Recruiting" } }]
+
+[[scenario]]
+id = "ru-move-then-undo-followup"
+lang = "ru"
+tags = ["write", "move", "followup"]
+[[scenario.turn]]
+user = "Перенеси VPS/Запуск HARBOR с Kickoff.md в Helpers"
+expect.moved = [{ from = "VPS/Запуск HARBOR с Kickoff.md", to = "Helpers/Запуск HARBOR с Kickoff.md" }]
+reference = [{ tool = "move", args = { path = "VPS/Запуск HARBOR с Kickoff.md", to_folder = "Helpers" } }]
+[[scenario.turn]]
+user = "Где теперь эта заметка?"
+expect.mentions = ["Helpers"]
+expect.no_writes = true
+reference = [{ tool = "list", args = { path = "Helpers" } }]

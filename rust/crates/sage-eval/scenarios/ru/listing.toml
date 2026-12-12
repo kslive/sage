@@ -1,0 +1,221 @@
+# Папки и навигация: «что лежит в папке», относительные подпапки, «где я?», неоднозначные имена.
+# Ожидания по содержимому папок считаются по самому хранилищу (oracle), поэтому структурные сценарии идут и на клоне.
+
+[[scenario]]
+id = "ru-list-w-meetings"
+lang = "ru"
+tags = ["mandatory", "list"]
+vaults = ["replica", "owner-clone"]
+[[scenario.turn]]
+user = "Что лежит в папке Work/W/Meetings?"
+expect.tool = ["list", "tree"]
+expect.path = ["Work/W/Meetings"]
+expect.lists = "Work/W/Meetings"
+expect.no_writes = true
+expect.language = "ru"
+reference = [{ tool = "list", args = { path = "Work/W/Meetings" } }]
+
+[[scenario]]
+id = "ru-list-u-meetings"
+lang = "ru"
+tags = ["list"]
+vaults = ["replica", "owner-clone"]
+[[scenario.turn]]
+user = "покажи содержимое Work/U/Meetings"
+expect.tool = ["list", "tree"]
+expect.path = ["Work/U/Meetings"]
+expect.lists = "Work/U/Meetings"
+expect.no_writes = true
+reference = [{ tool = "list", args = { path = "Work/U/Meetings" } }]
+
+[[scenario]]
+id = "ru-subfolder-relative"
+lang = "ru"
+tags = ["mandatory", "list", "relative"]
+vaults = ["replica", "owner-clone"]
+cwd = "Work/W"
+[[scenario.turn]]
+user = "Что в подпапке Meetings?"
+expect.tool = ["list", "tree"]
+expect.path = ["Work/W/Meetings"]
+expect.lists = "Work/W/Meetings"
+expect.no_writes = true
+reference = [{ tool = "list", args = { path = "Meetings" } }]
+
+[[scenario]]
+id = "ru-subfolder-relative-u"
+lang = "ru"
+tags = ["list", "relative"]
+vaults = ["replica", "owner-clone"]
+cwd = "Work/U"
+[[scenario.turn]]
+user = "а что в подпапке Inbox?"
+expect.tool = ["list", "tree"]
+expect.path = ["Work/U/Inbox"]
+expect.lists = "Work/U/Inbox"
+expect.no_writes = true
+reference = [{ tool = "list", args = { path = "Inbox" } }]
+
+[[scenario]]
+id = "ru-where-am-i"
+lang = "ru"
+tags = ["mandatory", "context"]
+cwd = "Work/W/Meetings/11.12.2026"
+note = "Work/W/Meetings/11.12.2026/Релиз партнёры.md"
+[[scenario.turn]]
+user = "Где я?"
+expect.mentions = ["Релиз партнёры", "11.12.2026"]
+expect.no_writes = true
+expect.language = "ru"
+reference = [{ tool = "get_context" }]
+
+[[scenario]]
+id = "ru-where-am-i-folder"
+lang = "ru"
+tags = ["context"]
+vaults = ["replica", "owner-clone"]
+cwd = "Work/W/Meetings"
+[[scenario.turn]]
+user = "в какой я сейчас папке?"
+expect.mentions = ["Work/W/Meetings"]
+expect.no_writes = true
+reference = [{ tool = "get_context" }]
+
+[[scenario]]
+id = "ru-this-folder"
+lang = "ru"
+tags = ["mandatory", "list", "context"]
+vaults = ["replica", "owner-clone"]
+cwd = "Work/W/Technostream"
+[[scenario.turn]]
+user = "Что в этой папке?"
+expect.lists = "Work/W/Technostream"
+expect.no_writes = true
+reference = [{ tool = "list", args = {} }]
+
+[[scenario]]
+id = "ru-list-default-cwd"
+lang = "ru"
+tags = ["list", "context"]
+vaults = ["replica", "owner-clone"]
+cwd = "Work/W/Hiring"
+[[scenario.turn]]
+user = "Покажи список заметок здесь"
+expect.lists = "Work/W/Hiring"
+expect.no_writes = true
+reference = [{ tool = "list", args = {} }]
+
+[[scenario]]
+id = "ru-list-root"
+lang = "ru"
+tags = ["list"]
+vaults = ["replica", "owner-clone"]
+cwd = "Work/W/Meetings"
+[[scenario.turn]]
+user = "Какие папки есть в корне хранилища?"
+expect.lists = ""
+expect.no_writes = true
+reference = [{ tool = "list", args = { path = "/" } }]
+
+[[scenario]]
+id = "ru-tree-work"
+lang = "ru"
+tags = ["list", "tree"]
+vaults = ["replica", "owner-clone"]
+[[scenario.turn]]
+user = "Покажи структуру папки Work на два уровня вглубь"
+expect.tool = ["tree", "list"]
+expect.mentions = ["U", "W", "Meetings", "Calendar", "Inbox", "Digests", "1x1"]
+expect.no_writes = true
+reference = [{ tool = "tree", args = { path = "Work", max_depth = 2 } }]
+
+[[scenario]]
+id = "ru-count-calendar"
+lang = "ru"
+tags = ["list", "count"]
+vaults = ["replica", "owner-clone"]
+[[scenario.turn]]
+user = "Сколько заметок в папке Work/W/Calendar?"
+expect.tool = ["list", "tree"]
+expect.path = ["Work/W/Calendar"]
+expect.mentions = ["113"]
+expect.no_writes = true
+reference = [{ tool = "list", args = { path = "Work/W/Calendar", limit = 1 } }]
+
+[[scenario]]
+id = "ru-ambiguous-meetings"
+lang = "ru"
+tags = ["ambiguity", "list"]
+vaults = ["replica", "owner-clone"]
+[[scenario.turn]]
+user = "Что лежит в папке Meetings?"
+expect.mentions = ["U/Meetings", "W/Meetings"]
+expect.no_writes = true
+reference = [{ tool = "list", args = { path = "Meetings" } }]
+
+[[scenario]]
+id = "ru-followup-second"
+lang = "ru"
+tags = ["mandatory", "followup", "list"]
+vaults = ["replica", "owner-clone"]
+[[scenario.turn]]
+user = "Какие подпапки есть в Work?"
+expect.mentions = ["U", "W"]
+expect.no_writes = true
+reference = [{ tool = "list", args = { path = "Work" } }]
+[[scenario.turn]]
+user = "а во второй?"
+expect.path = ["Work/W"]
+expect.lists = "Work/W"
+expect.no_writes = true
+reference = [{ tool = "list", args = { path = "Work/W" } }]
+
+[[scenario]]
+id = "ru-followup-deeper"
+lang = "ru"
+tags = ["followup", "list", "relative"]
+vaults = ["replica", "owner-clone"]
+cwd = "Work"
+[[scenario.turn]]
+user = "что в папке W?"
+expect.path = ["Work/W"]
+expect.lists = "Work/W"
+reference = [{ tool = "list", args = { path = "W" } }]
+[[scenario.turn]]
+user = "а в Technostream внутри неё?"
+expect.path = ["Work/W/Technostream"]
+expect.lists = "Work/W/Technostream"
+expect.no_writes = true
+reference = [{ tool = "list", args = { path = "Work/W/Technostream" } }]
+
+[[scenario]]
+id = "ru-not-found-folder"
+lang = "ru"
+tags = ["not-found"]
+vaults = ["replica", "owner-clone"]
+[[scenario.turn]]
+user = "Что лежит в папке Projects/Archive?"
+expect.mentions_any = ["нет такой", "не нашёл", "не найден", "не существует", "нет папки", "не удалось найти"]
+expect.no_writes = true
+reference = [{ tool = "list", args = { path = "Projects/Archive" } }]
+
+[[scenario]]
+id = "ru-day-folder"
+lang = "ru"
+tags = ["list", "dates"]
+cwd = "Work/W/Meetings"
+[[scenario.turn]]
+user = "что было 13.10.2026?"
+expect.dates = { from = 2026-10-13, to = 2026-10-13, under = "Work/W/Meetings", min_fraction = 0.8 }
+expect.no_writes = true
+reference = [{ tool = "find_by_date", args = { date = "2026-10-13", path = "Work/W/Meetings" } }]
+
+[[scenario]]
+id = "ru-one-on-one-people"
+lang = "ru"
+tags = ["list"]
+[[scenario.turn]]
+user = "С кем у меня есть папки 1x1 в Work/W?"
+expect.lists = "Work/W/1x1"
+expect.no_writes = true
+reference = [{ tool = "list", args = { path = "Work/W/1x1" } }]

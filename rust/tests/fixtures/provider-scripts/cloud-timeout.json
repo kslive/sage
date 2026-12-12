@@ -1,0 +1,8 @@
+{
+  "engine": {"engine": "glm", "model": "glm-4.6", "display": "GLM · glm-4.6"},
+  "caps": {"native_tools": true, "grammar": false, "reasoning": true, "context_tokens": 128000, "small_model": false},
+  "event_delay_ms": 0,
+  "steps": [
+    {"events": [{"text": "Сейчас посмотрю"}], "error": {"kind": "cloud_timeout", "provider": "glm"}}
+  ]
+}

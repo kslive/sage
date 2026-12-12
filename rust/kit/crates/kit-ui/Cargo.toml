@@ -1,0 +1,86 @@
+[package]
+name = "kit-ui"
+description = "SwiftUI-shaped declarative UI rendered with AppKit + Core Animation + Core Text."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+objc2 = { workspace = true }
+block2 = { workspace = true }
+objc2-foundation = { workspace = true }
+objc2-app-kit = { workspace = true }
+objc2-quartz-core = { workspace = true }
+objc2-core-foundation = { workspace = true }
+objc2-core-graphics = { workspace = true }
+objc2-core-text = { workspace = true }
+objc2-core-image = { workspace = true }
+objc2-web-kit = { workspace = true }
+objc2-metal = "0.3"
+objc2-io-surface = "0.3"
+serde_json = { workspace = true }
+png = "0.18"
+# Fast hashing for the per-render layout maps (keys are already-mixed u64 identities).
+rustc-hash = "2.1"
+# Main-queue hop for `SchemeResponder` answers made on worker threads (libdispatch, no new framework).
+dispatch2 = { workspace = true }
+
+[[example]]
+name = "native-demo"
+path = "examples/native_demo.rs"
+
+[[example]]
+name = "calib-field"
+path = "examples/calib_field.rs"
+
+[[example]]
+name = "list-bench"
+path = "examples/list_bench.rs"
+
+[[test]]
+name = "accessibility"
+harness = false
+
+# Real AppKit dispatch (offscreen window, synthesized NSEvents) needs the main thread.
+[[test]]
+name = "reentrancy"
+harness = false
+
+[[test]]
+name = "liveness"
+harness = false
+
+[[test]]
+name = "render_identity"
+harness = false
+
+# NSWindow overrides + window-server checks on the main thread (parked titled window, never shown).
+[[test]]
+name = "offscreen_park"
+harness = false
+
+# Status panel (parked NSPanel), app delegate `application:openURLs:`, WKURLSchemeHandler round trips.
+[[test]]
+name = "app_hooks"
+harness = false
+
+# testing::events: synthesized clicks/keys/wheel/drag-and-drop in a TestWindow and a parked window.
+[[test]]
+name = "interaction"
+harness = false
+
+# ComposerField vs the SwiftUI vertical TextField probes; focus/keys in an offscreen TestWindow.
+[[test]]
+name = "composer"
+harness = false
+
+# Text links (.on_open_link/.link_help/.link_color) and ScrollView::on_scroll in a TestWindow.
+[[test]]
+name = "text_links"
+harness = false
+
+# One state change = one render: list results replace, toggle, text field typing; idle renders 0.
+[[test]]
+name = "render_count"
+harness = false

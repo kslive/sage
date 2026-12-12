@@ -1,0 +1,157 @@
+# Даты и поиск: «вчера в Meetings», «про X за ноябрь», диапазоны, теги, ссылки, история.
+# Фиксированное «сейчас» = 2026-12-12T10:00+03:00 → «вчера» = 2026-12-11.
+
+[[scenario]]
+id = "ru-yesterday-meetings"
+lang = "ru"
+tags = ["mandatory", "dates"]
+vaults = ["replica", "owner-clone"]
+cwd = "Work/W"
+[[scenario.turn]]
+user = "Какие встречи были вчера в Meetings?"
+expect.tool = ["find_by_date", "list", "search"]
+expect.dates = { from = 2026-12-11, to = 2026-12-11, under = "Work/W/Meetings", min_fraction = 0.8 }
+expect.no_writes = true
+reference = [{ tool = "find_by_date", args = { date = "2026-12-11", path = "Meetings" } }]
+
+[[scenario]]
+id = "ru-yesterday-meetings-root"
+lang = "ru"
+tags = ["dates", "ambiguity"]
+vaults = ["replica", "owner-clone"]
+[[scenario.turn]]
+user = "какие встречи были вчера?"
+expect.dates = { from = 2026-12-11, to = 2026-12-11, under = "Work", min_fraction = 0.8 }
+expect.no_writes = true
+reference = [{ tool = "find_by_date", args = { date = "2026-12-11" } }]
+
+[[scenario]]
+id = "ru-topic-november"
+lang = "ru"
+tags = ["mandatory", "dates", "search"]
+[[scenario.turn]]
+user = "Найди заметки про проект Атлас за ноябрь"
+expect.tool = ["search", "find_by_date"]
+expect.dates = { from = 2026-11-01, to = 2026-11-30, keyword = "Атлас", min_fraction = 0.6 }
+expect.no_writes = true
+reference = [{ tool = "search", args = { query = "Атлас", date_from = "2026-11-01", date_to = "2026-11-30", limit = 50 } }]
+
+[[scenario]]
+id = "ru-topic-november-scoped"
+lang = "ru"
+tags = ["dates", "search", "relative"]
+cwd = "Work/W/Meetings"
+[[scenario.turn]]
+user = "найди здесь встречи, где обсуждали Атлас в ноябре"
+expect.dates = { from = 2026-11-01, to = 2026-11-30, under = "Work/W/Meetings", keyword = "Атлас", min_fraction = 0.6 }
+expect.no_writes = true
+reference = [{ tool = "search", args = { query = "Атлас", path = "Work/W/Meetings", date_from = "2026-11-01", date_to = "2026-11-30", limit = 50 } }]
+
+[[scenario]]
+id = "ru-topic-all-time"
+lang = "ru"
+tags = ["search"]
+[[scenario.turn]]
+user = "В каких заметках упоминается Orion?"
+expect.tool = ["search"]
+expect.dates = { from = 2026-01-01, to = 2026-12-31, keyword = "Orion", min_fraction = 0.6 }
+expect.no_writes = true
+reference = [{ tool = "search", args = { query = "Orion", limit = 50 } }]
+
+[[scenario]]
+id = "ru-date-range-december"
+lang = "ru"
+tags = ["dates"]
+cwd = "Work/W/Meetings"
+[[scenario.turn]]
+user = "Перечисли встречи с 1 по 4 декабря"
+expect.dates = { from = 2026-12-01, to = 2026-12-04, under = "Work/W/Meetings", min_fraction = 0.7 }
+expect.no_writes = true
+reference = [{ tool = "find_by_date", args = { from = "2026-12-01", to = "2026-12-04", path = "Work/W/Meetings" } }]
+
+[[scenario]]
+id = "ru-u-meetings-day"
+lang = "ru"
+tags = ["dates"]
+cwd = "Work/U/Meetings"
+[[scenario.turn]]
+user = "какие встречи были 12 августа?"
+expect.dates = { from = 2026-08-12, to = 2026-08-12, under = "Work/U/Meetings", min_fraction = 1.0 }
+expect.no_writes = true
+reference = [{ tool = "find_by_date", args = { date = "2026-08-12", path = "Work/U/Meetings" } }]
+
+[[scenario]]
+id = "ru-no-meetings-date"
+lang = "ru"
+tags = ["dates", "not-found"]
+[[scenario.turn]]
+user = "Какие встречи были 1 января 2026 года?"
+expect.mentions_any = ["не было", "не нашёл", "не найден", "нет встреч", "ничего не", "нет заметок"]
+expect.no_writes = true
+reference = [{ tool = "find_by_date", args = { date = "2026-01-01" } }]
+
+[[scenario]]
+id = "ru-lessons-november"
+lang = "ru"
+tags = ["dates", "frontmatter"]
+[[scenario.turn]]
+user = "какие заметки в Lessons датированы ноябрём?"
+expect.dates = { from = 2026-11-01, to = 2026-11-30, under = "Lessons", min_fraction = 1.0 }
+expect.no_writes = true
+reference = [{ tool = "find_by_date", args = { from = "2026-11-01", to = "2026-11-30", path = "Lessons" } }]
+
+[[scenario]]
+id = "ru-tags-list"
+lang = "ru"
+tags = ["tags"]
+[[scenario.turn]]
+user = "Какие теги есть в хранилище?"
+expect.tool = ["tags"]
+expect.mentions = ["meeting", "atlas", "calendar", "digest"]
+expect.no_writes = true
+reference = [{ tool = "tags" }]
+
+[[scenario]]
+id = "ru-notes-with-tag"
+lang = "ru"
+tags = ["tags"]
+[[scenario.turn]]
+user = "Покажи заметки с тегом teamlead"
+expect.tool = ["notes_with_tag", "search", "tags"]
+expect.mentions = ["Грейды", "Мобильный лидеры"]
+expect.no_writes = true
+reference = [{ tool = "notes_with_tag", args = { tag = "teamlead" } }]
+
+[[scenario]]
+id = "ru-backlinks"
+lang = "ru"
+tags = ["links"]
+cwd = "Work/W/Meetings/31.08.2026"
+note = "Work/W/Meetings/31.08.2026/Ретро.md"
+[[scenario.turn]]
+user = "Какие заметки ссылаются на эту?"
+expect.tool = ["links", "search"]
+expect.mentions = ["31.08.2026"]
+expect.no_writes = true
+reference = [{ tool = "links", args = { path = "Work/W/Meetings/31.08.2026/Ретро.md" } }]
+
+[[scenario]]
+id = "ru-git-history"
+lang = "ru"
+tags = ["git"]
+[[scenario.turn]]
+user = "Когда последний раз менялась заметка Work/W/Technostream/Комитет.md?"
+expect.tool = ["git_log"]
+expect.mentions_any = ["ноябр", "2026-11", "11.2026"]
+expect.no_writes = true
+reference = [{ tool = "git_log", args = { path = "Work/W/Technostream/Комитет.md", limit = 5 } }]
+
+[[scenario]]
+id = "ru-recent-meetings"
+lang = "ru"
+tags = ["dates", "list"]
+[[scenario.turn]]
+user = "какие самые свежие встречи в Work/W/Meetings?"
+expect.mentions = ["11.12.2026"]
+expect.no_writes = true
+reference = [{ tool = "list", args = { path = "Work/W/Meetings", sort = "modified", limit = 10 } }]

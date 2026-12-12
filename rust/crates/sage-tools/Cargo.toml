@@ -1,0 +1,23 @@
+[package]
+name = "sage-tools"
+description = "Sage's internal MCP tool layer: the single vault tool registry (schemas, path resolution, sandbox, undo journal, workspace block) served in-process to every agent engine."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+sage-core = { workspace = true }
+sage-vault = { workspace = true }
+kit-mcp = { workspace = true }
+kit-platform = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+chrono = { workspace = true, features = ["serde"] }
+similar = { workspace = true }
+xxhash-rust = { workspace = true }
+uuid = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }
+unicode-normalization = "0.1"

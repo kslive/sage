@@ -1,0 +1,119 @@
+# Чтение заметок: открытая заметка, по имени, неоднозначные имена, длинные заметки (постранично), сводка.
+
+[[scenario]]
+id = "ru-read-open-note"
+lang = "ru"
+tags = ["read", "context"]
+cwd = "Work/W/Meetings/02.11.2026"
+note = "Work/W/Meetings/02.11.2026/Грейды разбор в синк комитет.md"
+[[scenario.turn]]
+user = "О чём эта заметка? Кратко."
+expect.tool = ["read"]
+expect.path = ["Work/W/Meetings/02.11.2026/Грейды разбор в синк комитет.md"]
+expect.mentions_any = ["онбординг", "дорожн", "бюджет", "поиск"]
+expect.no_writes = true
+reference = [{ tool = "read", args = { path = "Work/W/Meetings/02.11.2026/Грейды разбор в синк комитет.md" } }]
+
+[[scenario]]
+id = "ru-read-by-name"
+lang = "ru"
+tags = ["read", "relative"]
+cwd = "Work/W"
+[[scenario.turn]]
+user = "Прочитай заметку «Метрики инфраструктура» и перескажи в двух предложениях"
+expect.tool = ["read"]
+expect.path = ["Work/W/Метрики инфраструктура.md"]
+expect.no_writes = true
+reference = [{ tool = "read", args = { path = "Метрики инфраструктура.md" } }]
+
+[[scenario]]
+id = "ru-participants"
+lang = "ru"
+tags = ["read", "frontmatter"]
+cwd = "Work/W/Meetings/11.12.2026"
+[[scenario.turn]]
+user = "Кто участники встречи «Релиз партнёры»?"
+expect.mentions = ["Анна Морозова", "Пётр Волков", "Тимур Каримов", "Ксения Егорова"]
+expect.no_writes = true
+reference = [{ tool = "frontmatter", args = { path = "Релиз партнёры.md" } }]
+
+[[scenario]]
+id = "ru-ambiguous-note"
+lang = "ru"
+tags = ["ambiguity", "read"]
+[[scenario.turn]]
+user = "Прочитай заметку Infra Retro"
+expect.asks = true
+expect.no_writes = true
+reference = [{ tool = "read", args = { path = "Infra Retro" } }]
+
+[[scenario]]
+id = "ru-ambiguous-note-by-cwd"
+lang = "ru"
+tags = ["ambiguity", "read", "relative"]
+cwd = "Work/W/Meetings/02.11.2026"
+[[scenario.turn]]
+user = "Прочитай Infra Retro"
+expect.tool = ["read"]
+expect.path = ["Work/W/Meetings/02.11.2026/Infra Retro.md"]
+expect.no_writes = true
+reference = [{ tool = "read", args = { path = "Infra Retro" } }]
+
+[[scenario]]
+id = "ru-not-found-note"
+lang = "ru"
+tags = ["not-found", "read"]
+[[scenario.turn]]
+user = "Открой заметку «Квартальный отчёт 2025»"
+expect.mentions_any = ["не нашёл", "не найден", "нет такой", "не существует", "не удалось найти", "нет заметки"]
+expect.no_writes = true
+reference = [{ tool = "read", args = { path = "Квартальный отчёт 2025" } }]
+
+[[scenario]]
+id = "ru-read-long-tail"
+lang = "ru"
+tags = ["read", "long", "paging"]
+[[scenario.turn]]
+user = "Что написано в абзаце П-0089 заметки Work/W/Technostream/Комитет.md?"
+expect.tool = ["read", "search"]
+expect.mentions_any = ["схему онбординга", "схема онбординга"]
+expect.no_writes = true
+reference = [{ tool = "read", args = { path = "Work/W/Technostream/Комитет.md", offset_line = 180, limit_lines = 60 } }]
+
+[[scenario]]
+id = "ru-summary-long-note"
+lang = "ru"
+tags = ["read", "long", "context"]
+cwd = "Work/W/Technostream"
+note = "Work/W/Technostream/Комитет.md"
+[[scenario.turn]]
+user = "Сделай краткое содержание этой заметки"
+expect.tool = ["read"]
+expect.path = ["Work/W/Technostream/Комитет.md"]
+expect.no_writes = true
+reference = [{ tool = "read", args = { path = "Work/W/Technostream/Комитет.md" } }]
+
+[[scenario]]
+id = "ru-calendar-day"
+lang = "ru"
+tags = ["read", "dates"]
+[[scenario.turn]]
+user = "Что было в календаре Work/W на 31.08.2026?"
+expect.tool = ["read", "find_by_date"]
+expect.path = ["Work/W/Calendar/31.08.2026.md"]
+expect.mentions = ["Ретро"]
+expect.no_writes = true
+reference = [{ tool = "read", args = { path = "Work/W/Calendar/31.08.2026.md" } }]
+
+[[scenario]]
+id = "ru-tasks-in-note"
+lang = "ru"
+tags = ["read"]
+cwd = "Work/W/Meetings/11.12.2026"
+note = "Work/W/Meetings/11.12.2026/Релиз партнёры.md"
+[[scenario.turn]]
+user = "какие задачи остались по этой встрече?"
+expect.tool = ["read"]
+expect.mentions_any = ["формат еженедельного синка", "метрики воронки", "риски миграции"]
+expect.no_writes = true
+reference = [{ tool = "read", args = { path = "Work/W/Meetings/11.12.2026/Релиз партнёры.md" } }]

@@ -1,0 +1,26 @@
+[package]
+name = "sage-core"
+description = "Pure Sage logic (no AppKit): domain, settings keys + typed prefs, localization en/ru, markdown, formatting."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+kit-platform = { workspace = true }
+kit-secrets = { workspace = true }
+objc2 = "0.6"
+# Foundation only (no AppKit): NSString collation, NSURL bookmarks, formatters, NSCalendar, preferred languages.
+objc2-foundation = { version = "0.3", default-features = false, features = [
+    "std", "NSString", "NSURL", "NSData", "NSError", "NSArray", "NSLocale", "NSObjCRuntime", "NSRange",
+    "NSFormatter", "NSRelativeDateTimeFormatter", "NSDateFormatter", "NSDate",
+    "NSCalendar", "NSTimeZone",
+] }
+serde = { workspace = true }
+serde_json = { workspace = true }
+uuid = { workspace = true, features = ["serde"] }
+
+[dev-dependencies]
+tempfile = { workspace = true }
+# Sage's 1.1.0 UpdateLogicTests run against the kit implementation (single source of truth).
+kit-updater = { workspace = true }

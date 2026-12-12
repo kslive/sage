@@ -1,0 +1,13 @@
+[
+ {"key": "settings.tab.ai", "en": "AI", "ru": "ИИ", "status": "draft", "from": "W17", "note": "Settings tab label (concept B); 1.1.0 settings.ai «ИИ-модель» stays for other uses"},
+ {"key": "settings.tab.speech", "en": "Speech", "ru": "Речь", "status": "draft", "from": "W17", "note": "Settings tab label"},
+ {"key": "settings.tab.git", "en": "Git", "ru": "Git", "status": "draft", "from": "W17", "note": "Settings tab label (1.1.0 settings.git «Git-синхронизация» is too wide for the tab strip)"},
+ {"key": "settings.selected", "en": "Selected", "ru": "Выбрана", "status": "draft", "from": "W17", "note": "model row mark (модель — feminine); shared with the AI model rows"},
+ {"key": "settings.selectedOff", "en": "Selected", "ru": "Выбрано", "status": "draft", "from": "W17", "note": "mark on «Без голосового ввода» (neuter)"},
+ {"key": "settings.use", "en": "Use", "ru": "Выбрать", "status": "draft", "from": "W17", "note": "button on an installed, not selected model"},
+ {"key": "settings.speechOffDesc", "en": "The mic button in chat will be hidden", "ru": "Кнопка микрофона в чате будет скрыта", "status": "draft", "from": "W17", "note": "description of «No voice input»"},
+ {"key": "settings.downloadingOf", "en": "Downloading · {done} of {total}", "ru": "Скачивается · {done} из {total}", "status": "draft", "from": "W17", "note": "model row status while downloading; shared with the AI model rows"},
+ {"key": "settings.updateDisabled", "en": "Automatic updates are disabled in this build.", "ru": "В этой сборке автоматические обновления отключены.", "status": "draft", "from": "W17"},
+ {"key": "settings.testBuild", "en": "Test build", "ru": "Тестовая сборка", "status": "draft", "from": "W17"},
+ {"key": "settings.updateDownloadingOf", "en": "Downloading · {done} of {total}", "ru": "Загрузка · {done} из {total}", "status": "draft", "from": "W17", "note": "Updates card while the update downloads"}
+]

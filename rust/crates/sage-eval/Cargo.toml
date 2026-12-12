@@ -1,0 +1,39 @@
+[package]
+name = "sage-eval"
+description = "Headless evaluation harness for Sage's agents over the internal tool layer (not bundled)."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "sage-eval"
+path = "src/main.rs"
+
+[features]
+# `runtime` = drivers on the real stack (sage-tools internal MCP + sage-ai agent runtime). Without it the crate still
+# builds the replica, validates scenarios against vaults and renders reports from recorded traces.
+default = ["runtime"]
+runtime = ["dep:sage-ai", "dep:sage-tools", "dep:sage-vault", "dep:sage-core", "dep:kit-cloud", "dep:kit-platform"]
+# `local` = on-device engines (Qwen3.5 / Qwen3 / GigaChat) through sage-ai's `LocalProvider` over one resident kit-llm
+# `ModelHost` per run (release build + Metal; run under `lockf /tmp/sage-rs-gpu.lock`).
+local = ["runtime", "sage-ai/local", "dep:kit-llm"]
+
+[dependencies]
+sage-ai = { workspace = true, optional = true }
+sage-tools = { workspace = true, optional = true }
+sage-vault = { workspace = true, optional = true }
+sage-core = { workspace = true, optional = true }
+kit-cloud = { workspace = true, optional = true, features = ["mock"] }
+kit-platform = { workspace = true, optional = true }
+kit-llm = { workspace = true, optional = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+chrono = { workspace = true, features = ["serde"] }
+regex = { workspace = true }
+xxhash-rust = { workspace = true }
+toml = "0.8"
+unicode-normalization = "0.1"
+
+[dev-dependencies]
+tempfile = { workspace = true }

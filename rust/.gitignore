@@ -1,0 +1,6 @@
+/target
+/dist.noindex
+
+# Override the legacy case-insensitive Icon and Models ignores for Rust source.
+!/resources/icon/
+!/crates/sage-ai/src/models/

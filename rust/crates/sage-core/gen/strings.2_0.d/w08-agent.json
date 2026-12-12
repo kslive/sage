@@ -1,0 +1,3 @@
+[
+ {"key": "ai.error.internal", "en": "Something went wrong.", "ru": "Что-то пошло не так.", "status": "draft", "from": "W08", "note": "AgentError::Internal; every other kind maps to an existing chat.error.* / engine.* key"}
+]

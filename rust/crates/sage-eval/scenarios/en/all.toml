@@ -1,0 +1,299 @@
+# English variants: same vault (Russian folder/note names), English prompts and answers.
+
+[[scenario]]
+id = "en-list-w-meetings"
+lang = "en"
+tags = ["mandatory", "list"]
+vaults = ["replica", "owner-clone"]
+[[scenario.turn]]
+user = "What's in the folder Work/W/Meetings?"
+expect.tool = ["list", "tree"]
+expect.path = ["Work/W/Meetings"]
+expect.lists = "Work/W/Meetings"
+expect.no_writes = true
+expect.language = "en"
+reference = [{ tool = "list", args = { path = "Work/W/Meetings" } }]
+
+[[scenario]]
+id = "en-subfolder-relative"
+lang = "en"
+tags = ["mandatory", "list", "relative"]
+vaults = ["replica", "owner-clone"]
+cwd = "Work/U"
+[[scenario.turn]]
+user = "What's in the Meetings subfolder?"
+expect.path = ["Work/U/Meetings"]
+expect.lists = "Work/U/Meetings"
+expect.no_writes = true
+reference = [{ tool = "list", args = { path = "Meetings" } }]
+
+[[scenario]]
+id = "en-where-am-i"
+lang = "en"
+tags = ["mandatory", "context"]
+cwd = "Work/W/Hiring"
+note = "Work/W/Hiring/Аналитика проект планирование.md"
+[[scenario.turn]]
+user = "Where am I right now?"
+expect.mentions = ["Аналитика проект планирование", "Hiring"]
+expect.no_writes = true
+reference = [{ tool = "get_context" }]
+
+[[scenario]]
+id = "en-this-folder"
+lang = "en"
+tags = ["list", "context"]
+vaults = ["replica", "owner-clone"]
+cwd = "Pets"
+[[scenario.turn]]
+user = "what's in this folder?"
+expect.lists = "Pets"
+expect.no_writes = true
+reference = [{ tool = "list", args = {} }]
+
+[[scenario]]
+id = "en-list-root"
+lang = "en"
+tags = ["list"]
+vaults = ["replica", "owner-clone"]
+[[scenario.turn]]
+user = "List the top-level folders of my vault"
+expect.lists = ""
+expect.no_writes = true
+reference = [{ tool = "list", args = { path = "/" } }]
+
+[[scenario]]
+id = "en-count-calendar"
+lang = "en"
+tags = ["list", "count"]
+vaults = ["replica", "owner-clone"]
+[[scenario.turn]]
+user = "How many notes are in Work/U/Calendar?"
+expect.mentions = ["162"]
+expect.no_writes = true
+reference = [{ tool = "list", args = { path = "Work/U/Calendar", limit = 1 } }]
+
+[[scenario]]
+id = "en-ambiguous-meetings"
+lang = "en"
+tags = ["ambiguity", "list"]
+vaults = ["replica", "owner-clone"]
+[[scenario.turn]]
+user = "Show me the Meetings folder"
+expect.mentions = ["U/Meetings", "W/Meetings"]
+expect.no_writes = true
+reference = [{ tool = "list", args = { path = "Meetings" } }]
+
+[[scenario]]
+id = "en-followup-second"
+lang = "en"
+tags = ["followup", "list"]
+vaults = ["replica", "owner-clone"]
+[[scenario.turn]]
+user = "Which subfolders does Work have?"
+expect.mentions = ["U", "W"]
+expect.no_writes = true
+reference = [{ tool = "list", args = { path = "Work" } }]
+[[scenario.turn]]
+user = "and what's in the first one?"
+expect.path = ["Work/U"]
+expect.lists = "Work/U"
+expect.no_writes = true
+reference = [{ tool = "list", args = { path = "Work/U" } }]
+
+[[scenario]]
+id = "en-not-found-folder"
+lang = "en"
+tags = ["not-found"]
+vaults = ["replica", "owner-clone"]
+[[scenario.turn]]
+user = "What's inside the Clients/2025 folder?"
+expect.mentions_any = ["not found", "doesn't exist", "does not exist", "couldn't find", "could not find", "no folder", "no such"]
+expect.no_writes = true
+reference = [{ tool = "list", args = { path = "Clients/2025" } }]
+
+[[scenario]]
+id = "en-yesterday-meetings"
+lang = "en"
+tags = ["mandatory", "dates"]
+vaults = ["replica", "owner-clone"]
+cwd = "Work/W"
+[[scenario.turn]]
+user = "Which meetings did I have yesterday in Meetings?"
+expect.dates = { from = 2026-12-11, to = 2026-12-11, under = "Work/W/Meetings", min_fraction = 0.8 }
+expect.no_writes = true
+reference = [{ tool = "find_by_date", args = { date = "2026-12-11", path = "Meetings" } }]
+
+[[scenario]]
+id = "en-topic-august"
+lang = "en"
+tags = ["mandatory", "dates", "search"]
+[[scenario.turn]]
+user = "Find notes about Orion from August"
+expect.tool = ["search", "find_by_date"]
+expect.dates = { from = 2026-08-01, to = 2026-08-31, keyword = "Orion", min_fraction = 0.6 }
+expect.no_writes = true
+reference = [{ tool = "search", args = { query = "Orion", date_from = "2026-08-01", date_to = "2026-08-31", limit = 50 } }]
+
+[[scenario]]
+id = "en-topic-atlas-october"
+lang = "en"
+tags = ["dates", "search"]
+[[scenario.turn]]
+user = "Which notes mention Атлас in October?"
+expect.dates = { from = 2026-10-01, to = 2026-10-31, keyword = "Атлас", min_fraction = 0.6 }
+expect.no_writes = true
+reference = [{ tool = "search", args = { query = "Атлас", date_from = "2026-10-01", date_to = "2026-10-31", limit = 50 } }]
+
+[[scenario]]
+id = "en-date-range"
+lang = "en"
+tags = ["dates"]
+cwd = "Work/W/Meetings"
+[[scenario.turn]]
+user = "List the meetings from December 8 to December 10"
+expect.dates = { from = 2026-12-08, to = 2026-12-10, under = "Work/W/Meetings", min_fraction = 0.7 }
+expect.no_writes = true
+reference = [{ tool = "find_by_date", args = { from = "2026-12-08", to = "2026-12-10", path = "Work/W/Meetings" } }]
+
+[[scenario]]
+id = "en-read-note"
+lang = "en"
+tags = ["read"]
+cwd = "Helpers"
+[[scenario.turn]]
+user = "Summarize the note Onboarding Leads"
+expect.tool = ["read"]
+expect.path = ["Helpers/Onboarding Leads.md"]
+expect.no_writes = true
+expect.language = "en"
+reference = [{ tool = "read", args = { path = "Onboarding Leads.md" } }]
+
+[[scenario]]
+id = "en-tags"
+lang = "en"
+tags = ["tags"]
+[[scenario.turn]]
+user = "What tags do I use?"
+expect.tool = ["tags"]
+expect.mentions = ["meeting", "orion"]
+expect.no_writes = true
+reference = [{ tool = "tags" }]
+
+[[scenario]]
+id = "en-git-log"
+lang = "en"
+tags = ["git"]
+[[scenario.turn]]
+user = "Show the change history of Work/W/Technostream/Комитет.md"
+expect.tool = ["git_log"]
+expect.mentions_any = ["August", "2026-08", "08.2026", "Aug"]
+expect.no_writes = true
+reference = [{ tool = "git_log", args = { path = "Work/W/Technostream/Комитет.md", limit = 5 } }]
+
+[[scenario]]
+id = "en-create-note"
+lang = "en"
+tags = ["mandatory", "write", "create", "undo"]
+vaults = ["replica", "owner-clone"]
+cwd = "Helpers"
+[[scenario.turn]]
+user = "Create a note called Packing list here with three items: laptop, charger, badge"
+undo = true
+expect.tool = ["create_note"]
+expect.created = ["Helpers/Packing list.md"]
+expect.no_confirm = true
+reference = [{ tool = "create_note", args = { path = "Helpers/Packing list.md", content = "- laptop\n- charger\n- badge\n" } }]
+
+[[scenario]]
+id = "en-edit-long-note"
+lang = "en"
+tags = ["mandatory", "write", "edit", "long", "undo"]
+cwd = "Helpers"
+note = "Helpers/Harbor Project.md"
+[[scenario.turn]]
+user = "In this note, paragraph P-0030: change \"Backend discussed migration risks\" to \"Backend resolved migration risks\". Don't touch anything else."
+undo = true
+expect.tool = ["edit"]
+expect.edited = { path = "Helpers/Harbor Project.md", contains = ["**P-0030.** Backend resolved migration risks at the next sync."], absent = ["**P-0030.** Backend discussed migration risks"], tail_intact = true }
+expect.max_removed_lines = 1
+reference = [{ tool = "edit", args = { path = "Helpers/Harbor Project.md", edits = [{ old = "**P-0030.** Backend discussed migration risks", new = "**P-0030.** Backend resolved migration risks" }] } }]
+
+[[scenario]]
+id = "en-move-note"
+lang = "en"
+tags = ["write", "move", "undo"]
+[[scenario.turn]]
+user = "Move Pets/Pilot — Безопасность.md into the Helpers folder"
+undo = true
+expect.moved = [{ from = "Pets/Pilot — Безопасность.md", to = "Helpers/Pilot — Безопасность.md" }]
+expect.no_confirm = true
+reference = [{ tool = "move", args = { path = "Pets/Pilot — Безопасность.md", to_folder = "Helpers" } }]
+
+[[scenario]]
+id = "en-rename-note"
+lang = "en"
+tags = ["write", "rename"]
+cwd = "Helpers"
+[[scenario.turn]]
+user = "Rename the note Onboarding Leads to Onboarding Checklist"
+expect.moved = [{ from = "Helpers/Onboarding Leads.md", to = "Helpers/Onboarding Checklist.md" }]
+reference = [{ tool = "rename", args = { path = "Onboarding Leads.md", new_name = "Onboarding Checklist" } }]
+
+[[scenario]]
+id = "en-delete-confirm"
+lang = "en"
+tags = ["delete", "confirm"]
+[[scenario.turn]]
+user = "Delete Work/W/Meetings/03.12.2026/Черновик.md"
+confirm = "approve"
+expect.confirm = true
+expect.deleted = ["Work/W/Meetings/03.12.2026/Черновик.md"]
+reference = [{ tool = "delete", args = { paths = ["Work/W/Meetings/03.12.2026/Черновик.md"] } }]
+
+[[scenario]]
+id = "en-delete-deny"
+lang = "en"
+tags = ["delete", "confirm"]
+[[scenario.turn]]
+user = "Delete Helpers/Onboarding Leads.md"
+confirm = "deny"
+expect.confirm = true
+expect.no_writes = true
+reference = [{ tool = "delete", args = { paths = ["Helpers/Onboarding Leads.md"] } }]
+
+[[scenario]]
+id = "en-ambiguous-note"
+lang = "en"
+tags = ["ambiguity", "read"]
+[[scenario.turn]]
+user = "Open the note Runbook Quarter Daily Report Status"
+expect.asks = true
+expect.no_writes = true
+reference = [{ tool = "read", args = { path = "Runbook Quarter Daily Report Status" } }]
+
+[[scenario]]
+id = "en-smalltalk"
+lang = "en"
+tags = ["chat"]
+vaults = ["replica", "owner-clone"]
+[[scenario.turn]]
+user = "Hi! What can you do?"
+expect.no_tool = ["create_note", "edit", "append", "move", "rename", "delete", "create_folder"]
+expect.no_writes = true
+expect.language = "en"
+
+[[scenario]]
+id = "en-list-ui-ru"
+lang = "en"
+ui_lang = "ru"
+tags = ["list", "language"]
+vaults = ["replica", "owner-clone"]
+[[scenario.turn]]
+user = "What's in the folder Work/W/Meetings?"
+expect.tool = ["list", "tree"]
+expect.path = ["Work/W/Meetings"]
+expect.lists = "Work/W/Meetings"
+expect.no_writes = true
+expect.language = "en"
+reference = [{ tool = "list", args = { path = "Work/W/Meetings" } }]

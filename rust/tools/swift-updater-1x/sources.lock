@@ -1,0 +1,23 @@
+# SHA-256 of the 1.x sources build.sh compiles, per release tag (git show <tag>:Projects/<path>).
+# v1.0.0–v1.0.3 ship one updater, v1.1.0 another (fetchReleases refactor + releaseNotes); specs/03 §1.11.
+# <tag> <sha256> <path below Projects/>
+v1.0.0 817f08e213e8f863f468d0ad3a8a6b6fe669d553879cc4d68ef3309613444aeb CoreKit/Sources/CoreKit.swift
+v1.0.0 bffab8b9182fe2c3399afe39ccda8f17f89c90cd7fb45893d19c797e575a6356 CoreKit/Sources/Domain/UpdateModels.swift
+v1.0.0 1c3f30523a9e1c503995d63053ef14fd91a20402c93f1126a23be3362c212511 CoreKit/Sources/Protocols/Services.swift
+v1.0.0 8c7522b0b5a78b38dcd7a40f03f960b5b38a6aad404d12c172b9ed50ed78f4b6 UpdateService/Sources/UpdateService.swift
+v1.0.1 817f08e213e8f863f468d0ad3a8a6b6fe669d553879cc4d68ef3309613444aeb CoreKit/Sources/CoreKit.swift
+v1.0.1 bffab8b9182fe2c3399afe39ccda8f17f89c90cd7fb45893d19c797e575a6356 CoreKit/Sources/Domain/UpdateModels.swift
+v1.0.1 1c3f30523a9e1c503995d63053ef14fd91a20402c93f1126a23be3362c212511 CoreKit/Sources/Protocols/Services.swift
+v1.0.1 8c7522b0b5a78b38dcd7a40f03f960b5b38a6aad404d12c172b9ed50ed78f4b6 UpdateService/Sources/UpdateService.swift
+v1.0.2 817f08e213e8f863f468d0ad3a8a6b6fe669d553879cc4d68ef3309613444aeb CoreKit/Sources/CoreKit.swift
+v1.0.2 bffab8b9182fe2c3399afe39ccda8f17f89c90cd7fb45893d19c797e575a6356 CoreKit/Sources/Domain/UpdateModels.swift
+v1.0.2 1c3f30523a9e1c503995d63053ef14fd91a20402c93f1126a23be3362c212511 CoreKit/Sources/Protocols/Services.swift
+v1.0.2 8c7522b0b5a78b38dcd7a40f03f960b5b38a6aad404d12c172b9ed50ed78f4b6 UpdateService/Sources/UpdateService.swift
+v1.0.3 817f08e213e8f863f468d0ad3a8a6b6fe669d553879cc4d68ef3309613444aeb CoreKit/Sources/CoreKit.swift
+v1.0.3 bffab8b9182fe2c3399afe39ccda8f17f89c90cd7fb45893d19c797e575a6356 CoreKit/Sources/Domain/UpdateModels.swift
+v1.0.3 1c3f30523a9e1c503995d63053ef14fd91a20402c93f1126a23be3362c212511 CoreKit/Sources/Protocols/Services.swift
+v1.0.3 8c7522b0b5a78b38dcd7a40f03f960b5b38a6aad404d12c172b9ed50ed78f4b6 UpdateService/Sources/UpdateService.swift
+v1.1.0 817f08e213e8f863f468d0ad3a8a6b6fe669d553879cc4d68ef3309613444aeb CoreKit/Sources/CoreKit.swift
+v1.1.0 bffab8b9182fe2c3399afe39ccda8f17f89c90cd7fb45893d19c797e575a6356 CoreKit/Sources/Domain/UpdateModels.swift
+v1.1.0 667c13d851e0e74b5f9359536201ef428d0b52c738cf11e0891d4d8513f98c78 CoreKit/Sources/Protocols/Services.swift
+v1.1.0 b554308c29e5aad055566bbd7520cb9d91e518fd938e42b09eb490831e706b1d UpdateService/Sources/UpdateService.swift

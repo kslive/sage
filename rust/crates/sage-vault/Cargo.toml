@@ -1,0 +1,33 @@
+[package]
+name = "sage-vault"
+description = "Vault service: tree snapshot, sandboxed atomic file ops, FSEvents watcher, git CLI, search index."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+sage-core = { workspace = true }
+kit-platform = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+chrono = { workspace = true, features = ["serde"] }
+regex = { workspace = true }
+rust-stemmers = { workspace = true }
+xxhash-rust = { workspace = true }
+objc2 = "0.6"
+objc2-foundation = { version = "0.3", default-features = false, features = [
+    "std", "NSString", "NSFileManager", "NSURL", "NSError", "NSLocale", "NSObjCRuntime", "NSRange",
+] }
+libc = "0.2"
+unicode-normalization = "0.1"
+
+[dev-dependencies]
+proptest = "1"
+tempfile = { workspace = true }
+
+# Runs on the process main thread (no libtest harness) to prove the debug-build
+# "no file I/O on main" assertion fires.
+[[test]]
+name = "main_thread_io"
+harness = false

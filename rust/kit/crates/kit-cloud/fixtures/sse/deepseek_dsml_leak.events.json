@@ -1,0 +1,39 @@
+{
+  "events": [
+    {
+      "data": "Сейчас посмотрю папки.\n",
+      "type": "text"
+    },
+    {
+      "data": {
+        "args_fragment": "{\"path\":\"Work/W/Meetings\"}",
+        "id": "dsml_0",
+        "index": 0,
+        "name": "list"
+      },
+      "type": "tool_call_delta"
+    },
+    {
+      "data": {
+        "args_fragment": "{\"path\":\"Work/U/Meetings\"}",
+        "id": "dsml_1",
+        "index": 1,
+        "name": "list"
+      },
+      "type": "tool_call_delta"
+    },
+    {
+      "data": {
+        "finish": "tool_calls",
+        "usage": {
+          "cached_tokens": 0,
+          "completion_tokens": 120,
+          "prompt_tokens": 900,
+          "reasoning_tokens": 0
+        }
+      },
+      "type": "done"
+    }
+  ],
+  "result": "ok"
+}

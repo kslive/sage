@@ -1,0 +1,9 @@
+{
+  "events": [
+    {
+      "data": "model_context_window_exceeded",
+      "type": "abort"
+    }
+  ],
+  "result": "ok"
+}

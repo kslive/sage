@@ -1,0 +1,30 @@
+{
+  "events": [
+    {
+      "data": "Сейчас создам заметку.",
+      "type": "text"
+    },
+    {
+      "data": {
+        "args_fragment": "{\"path\":\"Inbox/Идея.md\",\"content\":\"# Идея\\n\\nТекст\"}",
+        "id": "call_2026121210300001",
+        "index": 0,
+        "name": "create"
+      },
+      "type": "tool_call_delta"
+    },
+    {
+      "data": {
+        "finish": "tool_calls",
+        "usage": {
+          "cached_tokens": 0,
+          "completion_tokens": 44,
+          "prompt_tokens": 700,
+          "reasoning_tokens": 0
+        }
+      },
+      "type": "done"
+    }
+  ],
+  "result": "ok"
+}

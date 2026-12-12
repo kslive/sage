@@ -1,0 +1,24 @@
+[package]
+name = "kit-cloud"
+description = "Cloud LLM providers (DeepSeek, GLM): provider/region/engine model, persisted choice, OpenAI-compatible blocking client, streamed tool calling + scripted mock server."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[features]
+# Scripted DeepSeek/GLM mock server (`kit_cloud::mock`, `examples/mock_server.rs`): tests and live QA only.
+mock = []
+
+[dependencies]
+kit-platform = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+[dev-dependencies]
+# The crate's own tests run against the mock server.
+kit-cloud = { path = ".", features = ["mock"] }
+
+[[example]]
+name = "mock_server"
+required-features = ["mock"]

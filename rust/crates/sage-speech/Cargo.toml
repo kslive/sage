@@ -1,0 +1,16 @@
+[package]
+name = "sage-speech"
+description = "Voice input glue over kit-asr + kit-audio (TinyASR, GigaAM)."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+sage-core = { workspace = true }
+kit-platform = { workspace = true }
+kit-asr = { workspace = true }
+kit-audio = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }

@@ -1,0 +1,33 @@
+{
+  "events": [
+    {
+      "data": "Пользователь спрашивает",
+      "type": "reasoning"
+    },
+    {
+      "data": " про встречи.",
+      "type": "reasoning"
+    },
+    {
+      "data": "Смотрю",
+      "type": "text"
+    },
+    {
+      "data": " папки.",
+      "type": "text"
+    },
+    {
+      "data": {
+        "finish": "stop",
+        "usage": {
+          "cached_tokens": 1024,
+          "completion_tokens": 40,
+          "prompt_tokens": 1500,
+          "reasoning_tokens": 31
+        }
+      },
+      "type": "done"
+    }
+  ],
+  "result": "ok"
+}

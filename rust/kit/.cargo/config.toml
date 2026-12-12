@@ -1,0 +1,8 @@
+# kit's own builds/tests. Apps set their own deployment target (kit code must stay 14.4-clean).
+[build]
+target-dir = "target"
+
+[env]
+MACOSX_DEPLOYMENT_TARGET = "14.4"
+# Native dependencies use the per-user Kit cache. See the repository README
+# to prepare the static libraries for Cargo tests on a new machine.

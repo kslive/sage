@@ -1,0 +1,6 @@
+# Preserve byte-for-byte reference inputs. Event boundaries and generated
+# Markdown include intentional trailing blank lines.
+kit/crates/kit-cloud/fixtures/sse/*.sse -text -whitespace
+kit/crates/kit-llm/tests/fixtures/chat_templates/** -text -whitespace
+kit/vendor/mlx-patches/*.patch -text -whitespace
+tests/fixtures/vaults/structural-replica/** -text -whitespace

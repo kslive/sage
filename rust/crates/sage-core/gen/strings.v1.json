@@ -1,0 +1,1287 @@
+[
+ {
+  "key": "brandTagline",
+  "en": "Local AI markdown editor",
+  "ru": "Локальный ИИ-редактор заметок"
+ },
+ {
+  "key": "common.back",
+  "en": "Back",
+  "ru": "Назад"
+ },
+ {
+  "key": "common.cancel",
+  "en": "Cancel",
+  "ru": "Отмена"
+ },
+ {
+  "key": "common.delete",
+  "en": "Delete",
+  "ru": "Удалить"
+ },
+ {
+  "key": "common.change",
+  "en": "Change",
+  "ru": "Изменить"
+ },
+ {
+  "key": "common.justNow",
+  "en": "just now",
+  "ru": "только что"
+ },
+ {
+  "key": "ob.langTitle",
+  "en": "Welcome to Sage",
+  "ru": "Добро пожаловать в Sage"
+ },
+ {
+  "key": "ob.langSub",
+  "en": "Your private AI note editor. Choose a language.",
+  "ru": "Ваш приватный ИИ-редактор заметок. Выберите язык."
+ },
+ {
+  "key": "ob.stepFolder",
+  "en": "Step 2 of 5",
+  "ru": "Шаг 2 из 5"
+ },
+ {
+  "key": "ob.folderTitle",
+  "en": "Where are your notes?",
+  "ru": "Где хранятся ваши заметки?"
+ },
+ {
+  "key": "ob.folderSub",
+  "en": "Pick a folder with .md files. Sage works right inside it — like Obsidian.",
+  "ru": "Выберите папку с .md файлами. Sage будет работать прямо с ними — как Obsidian."
+ },
+ {
+  "key": "ob.chooseFolder",
+  "en": "Choose folder",
+  "ru": "Выбрать папку"
+ },
+ {
+  "key": "ob.folderHint",
+  "en": "Any folder with Markdown files",
+  "ru": "Любая папка с Markdown-файлами"
+ },
+ {
+  "key": "ob.folderPicked",
+  "en": "Folder selected",
+  "ru": "Папка выбрана"
+ },
+ {
+  "key": "ob.privacyNote",
+  "en": "Your notes stay on your Mac. Sage sends nothing to the cloud.",
+  "ru": "Заметки остаются на вашем Mac. Sage ничего не отправляет в облако."
+ },
+ {
+  "key": "ob.stepModel",
+  "en": "Step 3 of 5",
+  "ru": "Шаг 3 из 5"
+ },
+ {
+  "key": "ob.modelTitle",
+  "en": "Pick an AI model",
+  "ru": "Выберите ИИ-модель"
+ },
+ {
+  "key": "ob.modelSub",
+  "en": "The model downloads and runs locally. Change it anytime.",
+  "ru": "Модель скачается и будет работать локально. Сменить можно в любой момент."
+ },
+ {
+  "key": "ob.recommended",
+  "en": "Recommended",
+  "ru": "Рекомендуем"
+ },
+ {
+  "key": "ob.stepWhisper",
+  "en": "Step 4 of 5",
+  "ru": "Шаг 4 из 5"
+ },
+ {
+  "key": "ob.whisperTitle",
+  "en": "Speech-to-text",
+  "ru": "Распознавание речи"
+ },
+ {
+  "key": "ob.whisperSub",
+  "superseded": true
+ },
+ {
+  "key": "ob.stepDownload",
+  "en": "Step 5 of 5",
+  "ru": "Шаг 5 из 5"
+ },
+ {
+  "key": "ob.downloading",
+  "en": "Downloading model…",
+  "ru": "Скачивание модели…"
+ },
+ {
+  "key": "ob.verifying",
+  "en": "Verifying integrity…",
+  "ru": "Проверка целостности…"
+ },
+ {
+  "key": "ob.dlDone",
+  "en": "Model is ready",
+  "ru": "Модель готова к работе"
+ },
+ {
+  "key": "ob.dlErrorMsg",
+  "en": "Could not download the model. Check your connection and try again.",
+  "ru": "Не удалось загрузить модель. Проверьте подключение и попробуйте снова."
+ },
+ {
+  "key": "ob.retry",
+  "en": "Retry download",
+  "ru": "Повторить загрузку"
+ },
+ {
+  "key": "ob.readyTitle",
+  "en": "All set!",
+  "ru": "Всё готово!"
+ },
+ {
+  "key": "ob.readySub",
+  "en": "Sage is configured and runs fully offline. Enjoy.",
+  "ru": "Sage настроен и работает полностью локально. Приятной работы."
+ },
+ {
+  "key": "ob.continueAction",
+  "en": "Continue",
+  "ru": "Продолжить"
+ },
+ {
+  "key": "ob.openSage",
+  "en": "Open Sage",
+  "ru": "Открыть Sage"
+ },
+ {
+  "key": "ob.stageModel",
+  "en": "Step 1 of 2 · answer model",
+  "ru": "Этап 1 из 2 · модель ответов"
+ },
+ {
+  "key": "ob.stageWhisper",
+  "superseded": true
+ },
+ {
+  "key": "ob.stageOnlyModel",
+  "en": "answer model only",
+  "ru": "только модель ответов"
+ },
+ {
+  "key": "ob.downloadContinue",
+  "en": "Download and continue",
+  "ru": "Скачать и продолжить"
+ },
+ {
+  "key": "ob.speedUnit",
+  "en": "MB/s",
+  "ru": "МБ/с"
+ },
+ {
+  "key": "nav.search",
+  "en": "Search",
+  "ru": "Поиск"
+ },
+ {
+  "key": "nav.editor",
+  "en": "Editor",
+  "ru": "Редактор"
+ },
+ {
+  "key": "nav.chat",
+  "en": "Chat with Sage",
+  "ru": "Чат с Sage"
+ },
+ {
+  "key": "app.files",
+  "en": "Files",
+  "ru": "Файлы"
+ },
+ {
+  "key": "app.localRunning",
+  "en": "running locally",
+  "ru": "работает локально"
+ },
+ {
+  "key": "app.cloudRunning",
+  "en": "DeepSeek cloud",
+  "ru": "облако DeepSeek"
+ },
+ {
+  "key": "app.outline",
+  "en": "Outline",
+  "ru": "Структура"
+ },
+ {
+  "key": "app.info",
+  "en": "Info",
+  "ru": "Информация"
+ },
+ {
+  "key": "app.words",
+  "en": "Words",
+  "ru": "Слов"
+ },
+ {
+  "key": "app.edited",
+  "en": "Edited",
+  "ru": "Изменён"
+ },
+ {
+  "key": "app.askInline",
+  "en": "Ask Sage about this text",
+  "ru": "Спросить Sage об этом тексте"
+ },
+ {
+  "key": "app.whatsNewTitle",
+  "en": "What's new in Sage",
+  "ru": "Что нового в Sage"
+ },
+ {
+  "key": "app.whatsNewOk",
+  "en": "Got it",
+  "ru": "Понятно"
+ },
+ {
+  "key": "app.revealInFinder",
+  "en": "Reveal in Finder",
+  "ru": "Показать в Finder"
+ },
+ {
+  "key": "app.aiThinking",
+  "en": "Sage is thinking…",
+  "ru": "Sage думает…"
+ },
+ {
+  "key": "app.aiImproving",
+  "en": "Sage is improving the text…",
+  "ru": "Sage улучшает текст…"
+ },
+ {
+  "key": "app.aiContinuing",
+  "en": "Sage is continuing…",
+  "ru": "Sage продолжает…"
+ },
+ {
+  "key": "app.aiSummarizing",
+  "en": "Sage is summarizing…",
+  "ru": "Sage подводит итог…"
+ },
+ {
+  "key": "app.aiApplied",
+  "en": "Applied",
+  "ru": "Применено"
+ },
+ {
+  "key": "app.aiFailed",
+  "en": "No response from the model",
+  "ru": "Не удалось получить ответ"
+ },
+ {
+  "key": "app.newNote",
+  "en": "New note",
+  "ru": "Создать заметку"
+ },
+ {
+  "key": "app.openFolder",
+  "en": "Open folder",
+  "ru": "Открыть папку"
+ },
+ {
+  "key": "app.emptyVaultTitle",
+  "en": "No notes yet",
+  "ru": "Заметок пока нет"
+ },
+ {
+  "key": "app.emptyVaultBody",
+  "en": "There are no .md files in this folder. Create your first note or open another folder with notes.",
+  "ru": "В этой папке нет .md файлов. Создайте первую заметку или откройте другую папку с заметками."
+ },
+ {
+  "key": "app.newNoteName",
+  "en": "Note",
+  "ru": "Заметка"
+ },
+ {
+  "key": "app.noSelectionTitle",
+  "en": "No note selected",
+  "ru": "Заметка не выбрана"
+ },
+ {
+  "key": "app.noSelectionBody",
+  "en": "Pick a note from the list on the left, or create a new one.",
+  "ru": "Выберите заметку в списке слева или создайте новую."
+ },
+ {
+  "key": "app.newFolder",
+  "en": "New folder",
+  "ru": "Новая папка"
+ },
+ {
+  "key": "app.rename",
+  "en": "Rename",
+  "ru": "Переименовать"
+ },
+ {
+  "key": "app.open",
+  "en": "Open",
+  "ru": "Открыть"
+ },
+ {
+  "key": "app.deleteFolder",
+  "en": "Delete folder",
+  "ru": "Удалить папку"
+ },
+ {
+  "key": "app.sortBy",
+  "en": "Sort",
+  "ru": "Сортировка"
+ },
+ {
+  "key": "app.sortByName",
+  "en": "By name",
+  "ru": "По имени"
+ },
+ {
+  "key": "app.sortByModified",
+  "en": "By date modified",
+  "ru": "По дате изменения"
+ },
+ {
+  "key": "app.copyPath",
+  "en": "Copy path",
+  "ru": "Скопировать путь"
+ },
+ {
+  "key": "app.copied",
+  "en": "Copied",
+  "ru": "Скопировано"
+ },
+ {
+  "key": "app.ready",
+  "en": "ready",
+  "ru": "готово"
+ },
+ {
+  "key": "chat.title",
+  "en": "Chat with Sage",
+  "ru": "Чат с Sage"
+ },
+ {
+  "key": "chat.placeholder",
+  "en": "Ask anything about your notes…",
+  "ru": "Спросите что-нибудь о ваших заметках…"
+ },
+ {
+  "key": "chat.perm",
+  "en": "Requesting microphone access…",
+  "ru": "Запрос доступа к микрофону…"
+ },
+ {
+  "key": "chat.transcribing",
+  "en": "Transcribing speech…",
+  "ru": "Распознавание речи…"
+ },
+ {
+  "key": "chat.errorMsg",
+  "en": "Could not get a response from the model. It may be out of memory.",
+  "ru": "Не удалось получить ответ от модели. Возможно, не хватает памяти."
+ },
+ {
+  "key": "chat.retry",
+  "en": "Retry",
+  "ru": "Повторить"
+ },
+ {
+  "key": "chat.stopGen",
+  "en": "Stop",
+  "ru": "Остановить"
+ },
+ {
+  "key": "chat.voiceTitle",
+  "en": "Listening…",
+  "ru": "Слушаю…"
+ },
+ {
+  "key": "chat.voiceHint",
+  "superseded": true
+ },
+ {
+  "key": "chat.voiceCancel",
+  "en": "cancel",
+  "ru": "отменить"
+ },
+ {
+  "key": "chat.voiceConfirm",
+  "en": "stop & transcribe",
+  "ru": "остановить и распознать"
+ },
+ {
+  "key": "chat.history",
+  "en": "History",
+  "ru": "История"
+ },
+ {
+  "key": "chat.historyHeader",
+  "en": "Chat history · linked to files and folders",
+  "ru": "История чатов · привязана к файлам и папкам"
+ },
+ {
+  "key": "chat.ctxVault",
+  "en": "Whole vault",
+  "ru": "Всё хранилище"
+ },
+ {
+  "key": "chat.ctxSelection",
+  "en": "Selected text",
+  "ru": "Выделенный текст"
+ },
+ {
+  "key": "chat.clearChat",
+  "en": "Clear chat",
+  "ru": "Очистить чат"
+ },
+ {
+  "key": "chat.deletePrompt",
+  "en": "Delete this note?",
+  "ru": "Удалить эту заметку?"
+ },
+ {
+  "key": "chat.deleted",
+  "en": "Moved to Trash",
+  "ru": "Удалено в Корзину"
+ },
+ {
+  "key": "chat.askTitle",
+  "en": "Ask Sage",
+  "ru": "Спросите Sage"
+ },
+ {
+  "key": "chat.askBody",
+  "en": "Answers from your notes — fully offline. The context can be a file or a whole folder.",
+  "ru": "Отвечает по вашим заметкам — полностью офлайн. Контекстом может быть файл или целая папка."
+ },
+ {
+  "key": "chat.copy",
+  "en": "Copy",
+  "ru": "Копировать"
+ },
+ {
+  "key": "chat.suggest1",
+  "en": "Briefly, what is this about",
+  "ru": "Кратко о чём это"
+ },
+ {
+  "key": "chat.suggest2",
+  "en": "Highlight the key points",
+  "ru": "Выдели главное"
+ },
+ {
+  "key": "chat.suggest3",
+  "en": "Ask questions about the content",
+  "ru": "Задай вопросы по содержимому"
+ },
+ {
+  "key": "chat.histToday",
+  "en": "Today",
+  "ru": "Сегодня"
+ },
+ {
+  "key": "chat.histYesterday",
+  "en": "Yesterday",
+  "ru": "Вчера"
+ },
+ {
+  "key": "chat.histEarlier",
+  "en": "Earlier",
+  "ru": "Ранее"
+ },
+ {
+  "key": "chat.histEmptyTitle",
+  "en": "No history yet",
+  "ru": "Пока нет истории"
+ },
+ {
+  "key": "chat.histEmptyBody",
+  "en": "Conversations with Sage are saved here and linked to the file or folder you asked about.",
+  "ru": "Разговоры с Sage сохраняются здесь и привязываются к файлу или папке, по которым вы спрашивали."
+ },
+ {
+  "key": "search.placeholder",
+  "en": "Search all notes…",
+  "ru": "Поиск по всем заметкам…"
+ },
+ {
+  "key": "search.noResults",
+  "en": "No results",
+  "ru": "Ничего не найдено"
+ },
+ {
+  "key": "search.askSub",
+  "en": "Ask the local AI across all notes",
+  "ru": "Задать вопрос локальному ИИ по всем заметкам"
+ },
+ {
+  "key": "search.searching",
+  "en": "Searching…",
+  "ru": "Поиск…"
+ },
+ {
+  "key": "search.recent",
+  "en": "Recent",
+  "ru": "Недавние"
+ },
+ {
+  "key": "search.results",
+  "en": "Results",
+  "ru": "Результаты"
+ },
+ {
+  "key": "search.askPrefix",
+  "en": "Ask Sage",
+  "ru": "Спросить Sage"
+ },
+ {
+  "key": "settings.title",
+  "en": "Settings",
+  "ru": "Настройки"
+ },
+ {
+  "key": "settings.general",
+  "en": "General",
+  "ru": "Основные"
+ },
+ {
+  "key": "settings.ai",
+  "en": "AI Model",
+  "ru": "ИИ-модель"
+ },
+ {
+  "key": "settings.appearance",
+  "en": "Appearance",
+  "ru": "Оформление"
+ },
+ {
+  "key": "settings.git",
+  "en": "Git Sync",
+  "ru": "Git-синхронизация"
+ },
+ {
+  "key": "settings.about",
+  "en": "About",
+  "ru": "О программе"
+ },
+ {
+  "key": "settings.generalSub",
+  "en": "Language, vault and app behaviour",
+  "ru": "Язык, хранилище и поведение приложения"
+ },
+ {
+  "key": "settings.language",
+  "en": "Interface language",
+  "ru": "Язык интерфейса"
+ },
+ {
+  "key": "settings.languageSub",
+  "superseded": true
+ },
+ {
+  "key": "settings.vault",
+  "en": "Notes folder",
+  "ru": "Папка с заметками"
+ },
+ {
+  "key": "settings.change",
+  "en": "Change",
+  "ru": "Изменить"
+ },
+ {
+  "key": "settings.startup",
+  "en": "Launch at login",
+  "ru": "Запуск при входе"
+ },
+ {
+  "key": "settings.startupSub",
+  "en": "Open Sage on macOS startup",
+  "ru": "Открывать Sage при старте macOS"
+ },
+ {
+  "key": "settings.spellcheck",
+  "en": "Spell check",
+  "ru": "Проверка орфографии"
+ },
+ {
+  "key": "settings.spellcheckSub",
+  "en": "Underline mistakes in text",
+  "ru": "Подчёркивать ошибки в тексте"
+ },
+ {
+  "key": "settings.aiSub",
+  "en": "Manage local models and AI behaviour",
+  "ru": "Управление локальными моделями и поведением ИИ"
+ },
+ {
+  "key": "settings.llmSection",
+  "en": "Answer & summary model · LLM",
+  "ru": "Модель ответов и саммари · LLM"
+ },
+ {
+  "key": "settings.whisperSection",
+  "superseded": true
+ },
+ {
+  "key": "settings.download",
+  "en": "Download",
+  "ru": "Скачать"
+ },
+ {
+  "key": "settings.appearanceSub",
+  "en": "Theme and accent color",
+  "ru": "Тема и акцентный цвет"
+ },
+ {
+  "key": "settings.theme",
+  "en": "Theme",
+  "ru": "Тема"
+ },
+ {
+  "key": "settings.accent",
+  "en": "Accent color",
+  "ru": "Акцентный цвет"
+ },
+ {
+  "key": "settings.accentSub",
+  "en": "Highlight and button color",
+  "ru": "Цвет выделения и кнопок"
+ },
+ {
+  "key": "settings.gitSub",
+  "en": "Sync notes via a Git repository",
+  "ru": "Синхронизируйте заметки через Git-репозиторий"
+ },
+ {
+  "key": "settings.gitConnectTitle",
+  "en": "Connect Git",
+  "ru": "Подключите Git"
+ },
+ {
+  "key": "settings.gitConnectSub",
+  "en": "Version and sync your notes via GitHub, GitLab or your own server.",
+  "ru": "Версионируйте и синхронизируйте заметки через GitHub, GitLab или собственный сервер."
+ },
+ {
+  "key": "settings.gitConnect",
+  "en": "Connect repository",
+  "ru": "Подключить репозиторий"
+ },
+ {
+  "key": "settings.branch",
+  "en": "Branch",
+  "ru": "Ветка"
+ },
+ {
+  "key": "settings.lastSync",
+  "en": "synced",
+  "ru": "синхр."
+ },
+ {
+  "key": "settings.synced",
+  "en": "Synced",
+  "ru": "Синхронизировано"
+ },
+ {
+  "key": "settings.disconnect",
+  "en": "Disconnect",
+  "ru": "Отключить"
+ },
+ {
+  "key": "settings.gitTokenHint",
+  "en": "HTTPS token (Personal Access Token)",
+  "ru": "HTTPS-токен (Personal Access Token)"
+ },
+ {
+  "key": "settings.autoSync",
+  "en": "Auto-sync",
+  "ru": "Авто-синхронизация"
+ },
+ {
+  "key": "settings.autoSyncSub",
+  "en": "Commit and push changes automatically",
+  "ru": "Коммитить и пушить изменения автоматически"
+ },
+ {
+  "key": "settings.syncFrequency",
+  "en": "Sync frequency",
+  "ru": "Частота синхронизации"
+ },
+ {
+  "key": "settings.syncFrequencySub",
+  "en": "How often to push changes to the repository",
+  "ru": "Как часто отправлять изменения в репозиторий"
+ },
+ {
+  "key": "settings.freqOnChange",
+  "en": "On change",
+  "ru": "При изменении"
+ },
+ {
+  "key": "settings.freqEvery5",
+  "en": "5 min",
+  "ru": "5 мин"
+ },
+ {
+  "key": "settings.freqHourly",
+  "en": "Hour",
+  "ru": "Час"
+ },
+ {
+  "key": "settings.freqManual",
+  "en": "Manual",
+  "ru": "Вручную"
+ },
+ {
+  "key": "settings.recentCommits",
+  "en": "Recent commits",
+  "ru": "Последние коммиты"
+ },
+ {
+  "key": "settings.syncNow",
+  "en": "Sync now",
+  "ru": "Синхронизировать сейчас"
+ },
+ {
+  "key": "settings.syncing",
+  "en": "Syncing…",
+  "ru": "Синхронизация…"
+ },
+ {
+  "key": "settings.version",
+  "en": "Version",
+  "ru": "Версия"
+ },
+ {
+  "key": "settings.chipLocal",
+  "en": "100% local",
+  "ru": "100% локально"
+ },
+ {
+  "key": "settings.chipSilicon",
+  "en": "Apple Silicon",
+  "ru": "Apple Silicon"
+ },
+ {
+  "key": "settings.chipMarkdown",
+  "en": "Markdown",
+  "ru": "Markdown"
+ },
+ {
+  "key": "settings.updates",
+  "en": "Updates",
+  "ru": "Обновления"
+ },
+ {
+  "key": "settings.updatesSub",
+  "en": "Sage updates automatically in the background",
+  "ru": "Sage обновляется автоматически в фоне"
+ },
+ {
+  "key": "settings.upToDate",
+  "en": "Up to date",
+  "ru": "Актуально"
+ },
+ {
+  "key": "settings.checkingUpdates",
+  "en": "Checking for updates…",
+  "ru": "Проверка обновлений…"
+ },
+ {
+  "key": "settings.installingUpdate",
+  "en": "Installing…",
+  "ru": "Установка…"
+ },
+ {
+  "key": "settings.checkUpdates",
+  "en": "Check for updates",
+  "ru": "Проверять обновления"
+ },
+ {
+  "key": "settings.checkNow",
+  "en": "Check now",
+  "ru": "Проверить сейчас"
+ },
+ {
+  "key": "settings.lastChecked",
+  "en": "Last checked",
+  "ru": "Последняя проверка"
+ },
+ {
+  "key": "settings.updateAvailable",
+  "en": "New version",
+  "ru": "Доступна версия"
+ },
+ {
+  "key": "settings.updateNow",
+  "en": "Update",
+  "ru": "Обновить"
+ },
+ {
+  "key": "settings.downloadingUpdate",
+  "en": "Downloading",
+  "ru": "Загрузка"
+ },
+ {
+  "key": "settings.updateReady",
+  "en": "ready to install",
+  "ru": "готово к установке"
+ },
+ {
+  "key": "settings.restartNow",
+  "en": "Restart",
+  "ru": "Перезапустить"
+ },
+ {
+  "key": "settings.updateFailed",
+  "en": "Couldn’t download the update",
+  "ru": "Не удалось загрузить"
+ },
+ {
+  "key": "settings.retryUpdate",
+  "en": "Retry",
+  "ru": "Повторить"
+ },
+ {
+  "key": "settings.autoUpdate",
+  "en": "Auto-update",
+  "ru": "Автоматически обновлять"
+ },
+ {
+  "key": "settings.autoUpdateSub",
+  "en": "Download and install updates in the background",
+  "ru": "Скачивать и устанавливать обновления в фоне"
+ },
+ {
+  "key": "settings.youHaveVersion",
+  "en": "you’re on",
+  "ru": "у вас"
+ },
+ {
+  "key": "settings.updateReadyTitle",
+  "en": "Update ready",
+  "ru": "Обновление готово"
+ },
+ {
+  "key": "settings.updateAvailableTitle",
+  "en": "Update available",
+  "ru": "Доступно обновление"
+ },
+ {
+  "key": "settings.openAction",
+  "en": "Open",
+  "ru": "Открыть"
+ },
+ {
+  "key": "settings.updateErrNetwork",
+  "en": "Couldn’t reach the update server",
+  "ru": "Не удалось связаться с сервером обновлений"
+ },
+ {
+  "key": "settings.updateErrChecksum",
+  "en": "Checksum didn’t match",
+  "ru": "Контрольная сумма не совпала"
+ },
+ {
+  "key": "settings.updateErrNoApp",
+  "en": "No app found in the archive",
+  "ru": "В архиве нет приложения"
+ },
+ {
+  "key": "settings.updateErrInstall",
+  "en": "Couldn’t install the update",
+  "ru": "Не удалось установить обновление"
+ },
+ {
+  "key": "settings.downloadIncomplete",
+  "en": "Download didn’t complete",
+  "ru": "Загрузка не завершилась"
+ },
+ {
+  "key": "settings.deepseekSection",
+  "en": "DeepSeek API",
+  "ru": "DeepSeek API"
+ },
+ {
+  "key": "settings.deepseekSub",
+  "en": "Cloud model instead of the local one. On any error the local model answers.",
+  "ru": "Облачная модель вместо локальной. При любой ошибке ответит локальная модель."
+ },
+ {
+  "key": "settings.deepseekPlaceholder",
+  "en": "API key (sk-…)",
+  "ru": "API-ключ (sk-…)"
+ },
+ {
+  "key": "settings.deepseekCheck",
+  "en": "Verify & save",
+  "ru": "Проверить и сохранить"
+ },
+ {
+  "key": "settings.deepseekConnected",
+  "en": "connected",
+  "ru": "подключён"
+ },
+ {
+  "key": "settings.deepseekModelLabel",
+  "en": "Model",
+  "ru": "Модель"
+ },
+ {
+  "key": "settings.deepseekDelete",
+  "en": "Remove",
+  "ru": "Удалить"
+ },
+ {
+  "key": "settings.deepseekInvalid",
+  "en": "Key didn't work",
+  "ru": "Ключ не подошёл"
+ },
+ {
+  "key": "theme.dark",
+  "en": "Dark",
+  "ru": "Тёмная"
+ },
+ {
+  "key": "theme.light",
+  "en": "Light",
+  "ru": "Светлая"
+ },
+ {
+  "key": "theme.auto",
+  "en": "Auto",
+  "ru": "Авто"
+ },
+ {
+  "key": "tray.statusRunning",
+  "en": "running locally",
+  "ru": "работает локально"
+ },
+ {
+  "key": "tray.newChat",
+  "en": "New chat",
+  "ru": "Новый чат"
+ },
+ {
+  "key": "tray.search",
+  "en": "Search",
+  "ru": "Поиск"
+ },
+ {
+  "key": "tray.settings",
+  "en": "Settings",
+  "ru": "Настройки"
+ },
+ {
+  "key": "tray.quit",
+  "en": "Quit Sage",
+  "ru": "Выйти из Sage"
+ },
+ {
+  "key": "menu.edit",
+  "en": "Edit",
+  "ru": "Правка"
+ },
+ {
+  "key": "menu.goMenu",
+  "en": "Go",
+  "ru": "Переход"
+ },
+ {
+  "key": "menu.find",
+  "en": "Find…",
+  "ru": "Найти…"
+ },
+ {
+  "key": "menu.toggleSidebar",
+  "en": "Toggle Sidebar",
+  "ru": "Боковая панель"
+ },
+ {
+  "key": "menu.settings",
+  "en": "Settings…",
+  "ru": "Настройки…"
+ },
+ {
+  "key": "menu.editorView",
+  "en": "Editor",
+  "ru": "Редактор"
+ },
+ {
+  "key": "menu.chatView",
+  "en": "Chat with Sage",
+  "ru": "Чат с Sage"
+ },
+ {
+  "key": "menu.settingsView",
+  "en": "Settings",
+  "ru": "Настройки"
+ },
+ {
+  "key": "menu.cycleTheme",
+  "en": "Cycle Theme",
+  "ru": "Сменить тему"
+ },
+ {
+  "key": "menu.aiMenu",
+  "en": "AI",
+  "ru": "ИИ"
+ },
+ {
+  "key": "menu.askSage",
+  "en": "Ask Sage…",
+  "ru": "Спросить Sage…"
+ },
+ {
+  "key": "models.descSmall",
+  "en": "Lightweight: fast on any Mac",
+  "ru": "Лёгкая: быстро на любом Mac"
+ },
+ {
+  "key": "models.descMid",
+  "en": "Smart, strong at code and multilingual",
+  "ru": "Умная, сильна в коде и многоязычности"
+ },
+ {
+  "key": "models.descLarge",
+  "en": "Top quality, needs a powerful Mac",
+  "ru": "Максимальное качество, нужен мощный Mac"
+ },
+ {
+  "key": "models.ramSmall",
+  "en": "6 GB RAM",
+  "ru": "6 ГБ RAM"
+ },
+ {
+  "key": "models.ramMid",
+  "en": "8 GB RAM",
+  "ru": "8 ГБ RAM"
+ },
+ {
+  "key": "models.ramLarge",
+  "en": "16 GB RAM",
+  "ru": "16 ГБ RAM"
+ },
+ {
+  "key": "models.whisperBaseDesc",
+  "en": "Best balance of speed and accuracy",
+  "ru": "Оптимальный баланс скорости и точности"
+ },
+ {
+  "key": "models.whisperSmallDesc",
+  "en": "Higher accuracy, slower",
+  "ru": "Выше точность, медленнее"
+ },
+ {
+  "key": "models.whisperTinyDesc",
+  "en": "Fastest, basic accuracy",
+  "ru": "Самая быстрая, базовая точность"
+ },
+ {
+  "key": "models.whisperTurboDesc",
+  "en": "High accuracy, accelerated",
+  "ru": "Высокая точность, ускоренная"
+ },
+ {
+  "key": "models.whisperNone",
+  "en": "No voice input",
+  "ru": "Без голосового ввода"
+ },
+ {
+  "key": "models.whisperNoneDesc",
+  "en": "You can enable it later in settings",
+  "ru": "Можно включить позже в настройках"
+ },
+ {
+  "key": "models.notInstalled",
+  "en": "not downloaded",
+  "ru": "не загружена"
+ },
+ {
+  "key": "models.active",
+  "en": "active",
+  "ru": "активна"
+ },
+ {
+  "key": "models.installed",
+  "en": "downloaded",
+  "ru": "загружена"
+ },
+ {
+  "key": "models.downloadingStatus",
+  "en": "Downloading…",
+  "ru": "Скачивание…"
+ },
+ {
+  "key": "models.groupLight",
+  "en": "Light · fast on any Mac",
+  "ru": "Лёгкие · быстро на любом Mac"
+ },
+ {
+  "key": "models.groupStandard",
+  "en": "Standard · balanced speed and quality",
+  "ru": "Стандартные · баланс скорости и качества"
+ },
+ {
+  "key": "models.groupMax",
+  "en": "Max · best quality (16 GB+)",
+  "ru": "Мощные · максимум качества (16 ГБ+)"
+ },
+ {
+  "key": "slash.aiAsk",
+  "en": "Ask Sage…",
+  "ru": "Спросить Sage…"
+ },
+ {
+  "key": "slash.linkURL",
+  "en": "Link (URL)",
+  "ru": "Ссылка (URL)"
+ },
+ {
+  "key": "slash.linkNote",
+  "en": "Note (.md)",
+  "ru": "Заметка (.md)"
+ },
+ {
+  "key": "slash.linkText",
+  "en": "Text",
+  "ru": "Текст"
+ },
+ {
+  "key": "slash.linkAdd",
+  "en": "Add",
+  "ru": "Добавить"
+ },
+ {
+  "key": "slash.linkCreate",
+  "en": "Create note",
+  "ru": "Создать заметку"
+ },
+ {
+  "key": "slash.blkText",
+  "en": "Text",
+  "ru": "Текст"
+ },
+ {
+  "key": "slash.blkH1",
+  "en": "Heading 1",
+  "ru": "Заголовок 1"
+ },
+ {
+  "key": "slash.blkH2",
+  "en": "Heading 2",
+  "ru": "Заголовок 2"
+ },
+ {
+  "key": "slash.blkH3",
+  "en": "Heading 3",
+  "ru": "Заголовок 3"
+ },
+ {
+  "key": "slash.blkBullet",
+  "en": "Bulleted list",
+  "ru": "Список"
+ },
+ {
+  "key": "slash.blkNumbered",
+  "en": "Numbered list",
+  "ru": "Нумерованный"
+ },
+ {
+  "key": "slash.blkCheck",
+  "en": "To-do list",
+  "ru": "Чек-лист"
+ },
+ {
+  "key": "slash.blkQuote",
+  "en": "Quote",
+  "ru": "Цитата"
+ },
+ {
+  "key": "slash.blkTable",
+  "en": "Table",
+  "ru": "Таблица"
+ },
+ {
+  "key": "slash.blkCode",
+  "en": "Code",
+  "ru": "Код"
+ },
+ {
+  "key": "slash.blkDivider",
+  "en": "Divider",
+  "ru": "Разделитель"
+ },
+ {
+  "key": "slash.blkLink",
+  "en": "Link",
+  "ru": "Ссылка"
+ },
+ {
+  "key": "slash.tableColumn",
+  "en": "Column",
+  "ru": "Колонка"
+ },
+ {
+  "key": "toast.folderOpened",
+  "en": "Folder opened",
+  "ru": "Папка открыта"
+ },
+ {
+  "key": "toast.aiReplied",
+  "en": "Sage replied in",
+  "ru": "Sage ответил в"
+ },
+ {
+  "key": "git.commitAutoSync",
+  "en": "auto-sync",
+  "ru": "автосинхронизация"
+ },
+ {
+  "key": "git.commitMerge",
+  "en": "merge remote",
+  "ru": "слияние с remote"
+ },
+ {
+  "key": "git.syncUpToDate",
+  "en": "Up to date",
+  "ru": "Актуально"
+ },
+ {
+  "key": "git.syncPushed",
+  "en": "Pushed",
+  "ru": "Отправлено"
+ },
+ {
+  "key": "git.syncConflict",
+  "en": "Conflict",
+  "ru": "Конфликт"
+ },
+ {
+  "key": "git.syncNoRepo",
+  "en": "No repository",
+  "ru": "Репозиторий не найден"
+ },
+ {
+  "key": "git.syncUnrelated",
+  "en": "Unrelated histories — reconnect the repository",
+  "ru": "Несвязанные истории — переподключите репозиторий"
+ },
+ {
+  "key": "git.connectConflict",
+  "en": "Merge conflict",
+  "ru": "Конфликт при слиянии"
+ }
+]

@@ -1,0 +1,9 @@
+{
+  "engine": {"engine": "deepseek", "model": "deepseek-flash", "display": "DeepSeek · deepseek-flash"},
+  "caps": {"native_tools": true, "grammar": false, "reasoning": false, "context_tokens": 128000, "small_model": false},
+  "event_delay_ms": 10,
+  "steps": [
+    {"events": [{"tool_call": {"id": "call_d", "name": "delete", "args": {"paths": ["Inbox.md"]}}}]},
+    {"events": [{"text": "Хорошо, ничего не удаляю."}]}
+  ]
+}

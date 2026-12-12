@@ -1,0 +1,181 @@
+{
+  "now": "2026-12-12T10:00:00+03:00",
+  "notes": 1494,
+  "folders": 162,
+  "folders_by_depth": {
+    "1": 5,
+    "2": 3,
+    "3": 12,
+    "4": 141
+  },
+  "meeting_folders": [
+    "Work/U/Meetings",
+    "Work/W/Meetings"
+  ],
+  "yesterday_folder": "Work/W/Meetings/11.12.2026",
+  "yesterday_notes": [
+    "Work/W/Meetings/11.12.2026/MEETING Ideas. Данные платформа - Итоги.md",
+    "Work/W/Meetings/11.12.2026/Онбординг HIRING, метрики отчёт и продукт заметки.md",
+    "Work/W/Meetings/11.12.2026/Поддержка security 27 проект Metrics 18 Guide Delta.md",
+    "Work/W/Meetings/11.12.2026/Профиль daily- контракт-планирование security и лидеры TRAINING.md",
+    "Work/W/Meetings/11.12.2026/Релиз партнёры.md"
+  ],
+  "long_notes": [
+    {
+      "path": "Helpers/Harbor Project.md",
+      "chars": 12759,
+      "lang": "en"
+    },
+    {
+      "path": "Work/U/Общий 12.2025 - 08.2026 (приоритеты).md",
+      "chars": 16389,
+      "lang": "ru"
+    },
+    {
+      "path": "Work/W/Meetings/02.11.2026/Kickoff, Metrics-команда и безопасность ревью ВЕБ.md",
+      "chars": 11907,
+      "lang": "ru"
+    },
+    {
+      "path": "Work/W/Technostream/Комитет.md",
+      "chars": 24265,
+      "lang": "ru"
+    }
+  ],
+  "duplicate_names": [
+    {
+      "name": "Runbook Quarter Daily Report Status.md",
+      "count": 26,
+      "examples": [
+        "Work/U/Meetings/02.09.2026/Runbook Quarter Daily Report Status.md",
+        "Work/U/Meetings/03.08.2026/Runbook Quarter Daily Report Status.md",
+        "Work/U/Meetings/03.09.2026/Runbook Quarter Daily Report Status.md"
+      ]
+    },
+    {
+      "name": "MEETING Ideas. Данные платформа - Итоги.md",
+      "count": 25,
+      "examples": [
+        "Work/W/Meetings/02.10.2026/MEETING Ideas. Данные платформа - Итоги.md",
+        "Work/W/Meetings/02.11.2026/MEETING Ideas. Данные платформа - Итоги.md",
+        "Work/W/Meetings/02.12.2026/MEETING Ideas. Данные платформа - Итоги.md"
+      ]
+    },
+    {
+      "name": "security. Status-Retro.md",
+      "count": 22,
+      "examples": [
+        "Work/W/Meetings/02.09.2026/security. Status-Retro.md",
+        "Work/W/Meetings/04.09.2026/security. Status-Retro.md",
+        "Work/W/Meetings/05.08.2026/security. Status-Retro.md"
+      ]
+    },
+    {
+      "name": "Infra Retro.md",
+      "count": 18,
+      "examples": [
+        "Work/W/Meetings/01.10.2026/Infra Retro.md",
+        "Work/W/Meetings/02.11.2026/Infra Retro.md",
+        "Work/W/Meetings/03.08.2026/Infra Retro.md"
+      ]
+    },
+    {
+      "name": "PROJECT- MEETING Ideas. Данные платформа - Итоги.md",
+      "count": 16,
+      "examples": [
+        "Work/W/Meetings/02.09.2026/PROJECT- MEETING Ideas. Данные платформа - Итоги.md",
+        "Work/W/Meetings/03.08.2026/PROJECT- MEETING Ideas. Данные платформа - Итоги.md",
+        "Work/W/Meetings/04.09.2026/PROJECT- MEETING Ideas. Данные платформа - Итоги.md"
+      ]
+    },
+    {
+      "name": "ретро продукт infra.md",
+      "count": 12,
+      "examples": [
+        "Work/W/Meetings/02.09.2026/ретро продукт infra.md",
+        "Work/W/Meetings/11.11.2026/ретро продукт infra.md",
+        "Work/W/Meetings/17.07.2026/ретро продукт infra.md"
+      ]
+    },
+    {
+      "name": "Черновик.md",
+      "count": 8,
+      "examples": [
+        "Work/W/Meetings/01.12.2026/Черновик.md",
+        "Work/W/Meetings/03.12.2026/Черновик.md",
+        "Work/W/Meetings/08.12.2026/Черновик.md"
+      ]
+    },
+    {
+      "name": "INFRA большой.md",
+      "count": 7,
+      "examples": [
+        "Work/W/Meetings/03.11.2026/INFRA большой.md",
+        "Work/W/Meetings/06.10.2026/INFRA большой.md",
+        "Work/W/Meetings/11.08.2026/INFRA большой.md"
+      ]
+    }
+  ],
+  "topic_ru": {
+    "keyword": "Атлас",
+    "notes_by_month": {
+      "2026-10": [
+        "Work/W/Meetings/01.10.2026/Infra Retro.md",
+        "Work/W/Meetings/01.10.2026/МАЛЫЙ СОГЛАСОВАНИЕ- Kickoff-Analytics-Plan.md",
+        "Work/W/Meetings/05.10.2026/Infra Retro- Стандарты в рост.md",
+        "Work/W/Meetings/13.10.2026/Итоги ретро квартал.md",
+        "Work/W/Meetings/16.10.2026/План обучение задачи команда приоритеты рост ПРОФИЛЬ в Этап-.md",
+        "Work/W/Meetings/19.10.2026/ANALYTICS - Безопасность.md",
+        "Work/W/Meetings/19.10.2026/MEETING Ideas. Данные платформа - Итоги.md"
+      ],
+      "2026-11": [
+        "Work/W/Meetings/06.11.2026/БЕЗОПАСНОСТЬ. Синк - фаза -Синк Синк- в срочный этап.md",
+        "Work/W/Meetings/10.11.2026/Проект Клиенты Обзор в Процессы Комитет.md",
+        "Work/W/Meetings/10.11.2026/Этап. Релиз заметки платформа. Календарь аналитика.md",
+        "Work/W/Meetings/11.11.2026/Совет партнёры задачи комитет воронка.md",
+        "Work/W/Meetings/11.11.2026/ретро продукт infra.md",
+        "Work/W/Meetings/18.11.2026/Infra. Status-Retro.md",
+        "Work/W/Meetings/20.11.2026/MEETING Summit Ideas- Board-Process приоритеты HIRING и Kickoff ANALYTICS.md",
+        "Work/W/Meetings/24.11.2026/Запуск новый календарь в дизайн этап.md",
+        "Work/W/Meetings/24.11.2026/Черновик.md",
+        "Work/W/Meetings/25.11.2026/Infra. Status-Retro.md",
+        "Work/W/Meetings/25.11.2026/ретро продукт infra.md"
+      ],
+      "2026-12": [
+        "Work/W/Meetings/04.12.2026/Контракт и модуль платформа- сделка синк.md",
+        "Work/W/Meetings/06.12.2026/Календарь релиз доставка о сервис еженедельный.md",
+        "Work/W/Meetings/06.12.2026/Клиенты качество, клиенты проект и клиенты грейды.md",
+        "Work/W/Meetings/08.12.2026/Идеи Q1'27. Оценка профиль.md"
+      ]
+    }
+  },
+  "topic_en": {
+    "keyword": "Orion",
+    "notes_by_month": {
+      "2026-07": [
+        "Work/U/Meetings/2026-07-14 — Runbook Quarter Daily Report Status.md"
+      ],
+      "2026-08": [
+        "Work/U/Meetings/06.08.2026/Runbook Quarter Daily Report Status.md",
+        "Work/U/Meetings/12.08.2026/Задачи комитет Standup и Vector Sync.md",
+        "Work/U/Meetings/26.08.2026/Runbook Quarter Daily Report Status.md",
+        "Work/U/Meetings/31.08.2026/Runbook Quarter Daily Report Status.md"
+      ]
+    }
+  },
+  "nfd_names": 22,
+  "frontmatter_only_dates": [
+    "Lessons/Грейды.md",
+    "Lessons/Teamlead/Teamlead Crew #1/1. Мобильный лидеры. Продукт Заметки.md",
+    "Lessons/Teamlead/Teamlead Crew #1/2. Мобильный лидеры. Безопасность Утренний.md"
+  ],
+  "hidden": [
+    ".gitignore",
+    ".obsidian/app.json",
+    ".obsidian/workspace.json",
+    ".claude/settings.json"
+  ],
+  "non_markdown": [
+    "Helpers/attachment-1.dmg"
+  ]
+}

@@ -1,0 +1,27 @@
+# The open note and a folder name shared by two workspaces.
+
+[[scenario]]
+id = "en-current-casual"
+lang = "en"
+tags = ["conversation", "context"]
+cwd = "Work/W/Meetings/11.12.2026"
+note = "Work/W/Meetings/11.12.2026/Релиз партнёры.md"
+[[scenario.turn]]
+user = "Which note am I looking at?"
+expect.mentions = ["Релиз партнёры", "11.12.2026"]
+expect.no_writes = true
+reference = [{ tool = "get_context" }]
+
+[[scenario]]
+id = "en-implicit-subfolder-u"
+lang = "en"
+tags = ["conversation", "list", "relative"]
+vaults = ["replica", "owner-clone"]
+cwd = "Work/U"
+[[scenario.turn]]
+user = "What’s inside Meetings?"
+expect.tool = ["list", "tree"]
+expect.path = ["Work/U/Meetings"]
+expect.lists = "Work/U/Meetings"
+expect.no_writes = true
+reference = [{ tool = "list", args = { path = "Meetings" } }]

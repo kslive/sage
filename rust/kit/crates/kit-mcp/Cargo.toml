@@ -1,0 +1,11 @@
+[package]
+name = "kit-mcp"
+description = "MCP (Model Context Protocol) stdio server framework: JSON-RPC loop, version negotiation, ToolSet trait, argument helpers. Apps own the tools and the thin binary."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+kit-platform = { workspace = true }
+serde_json = { workspace = true }

@@ -1,0 +1,40 @@
+<|im_start|>system
+# Tools
+
+You have access to the following functions:
+
+<tools>
+{"type": "function", "function": {"name": "list", "description": "List a folder of the vault: subfolders and notes with counts.", "parameters": {"properties": {"limit": {"default": 50, "description": "Max entries", "maximum": 200, "minimum": 1, "type": "integer"}, "path": {"description": "Folder path relative to the vault root; \"\" = root", "type": "string"}, "recursive": {"default": false, "type": "boolean"}}, "required": ["path"], "type": "object"}}}
+{"type": "function", "function": {"name": "search", "description": "Найти заметки по тексту.\nВозвращает пути и фрагменты.", "parameters": {"properties": {"query": {"type": "string"}, "since": {"format": "date", "type": "string"}, "sort": {"enum": ["relevance", "date"], "type": "string"}, "tags": {"items": {"type": "string"}, "type": "array"}}, "required": ["query"], "type": "object"}}}
+{"type": "function", "function": {"name": "get_context", "description": "Where am I: vault, folder, note, date.", "parameters": {"properties": {}, "type": "object"}}}
+</tools>
+
+If you choose to call a function ONLY reply in the following format with NO suffix:
+
+<tool_call>
+<function=example_function_name>
+<parameter=example_parameter_1>
+value_1
+</parameter>
+<parameter=example_parameter_2>
+This is the value for the second parameter
+that can span
+multiple lines
+</parameter>
+</function>
+</tool_call>
+
+<IMPORTANT>
+Reminder:
+- Function calls MUST follow the specified format: an inner <function=...></function> block must be nested within <tool_call></tool_call> XML tags
+- Required parameters MUST be specified
+- You may provide optional reasoning for your function call in natural language BEFORE the function call, but NOT after
+- If there is no function call available, answer the question like normal with your current knowledge and do not tell the user about function calls
+</IMPORTANT>
+
+Ты — ассистент Sage. Отвечай по-русски.
+<workspace>vault: demo-space; folder: Work/W</workspace><|im_end|>
+<|im_start|>user
+что лежит в папке Work/W/Meetings?<|im_end|>
+<|im_start|>assistant
+<think>
