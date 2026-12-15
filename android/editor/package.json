@@ -1,0 +1,22 @@
+{
+  "name": "sage-editor",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Sage for Android Markdown editor",
+  "scripts": {
+    "build": "sh ../build-editor.sh \"$PWD/../build/assets\"",
+    "test": "npm run build && node --test"
+  },
+  "dependencies": {
+    "@codemirror/commands": "^6.10.3",
+    "@codemirror/lang-markdown": "^6.5.0",
+    "@codemirror/language": "^6.12.3",
+    "@codemirror/state": "^6.6.0",
+    "@codemirror/view": "^6.43.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.12",
+    "jsdom": "^25.0.1"
+  }
+}

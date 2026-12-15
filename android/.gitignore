@@ -1,0 +1,15 @@
+/.gradle/
+/.kotlin/
+/local.properties
+**/build/
+/native/target/
+*.jks
+*.p12
+*.keystore
+*.iml
+.cxx/
+.externalNativeBuild/
+
+/fixture/target/
+
+/editor/node_modules/

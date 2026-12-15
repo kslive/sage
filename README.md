@@ -6,13 +6,31 @@
 
 # Sage
 
-**Markdown notes for macOS, with a chat that can work across your files.**
+**Markdown notes for Mac, Android phones and tablets.**
 
-[Download Sage 2.0.0](https://github.com/kslive/sage/releases/download/v2.0.0/Sage-2.0.0.zip) · [Release notes](https://github.com/kslive/sage/releases/tag/v2.0.0) · [Build from source](#build-from-source)
+[**Android 0.1.2 · APK**](https://github.com/kslive/sage/releases/download/android-v0.1.2/Sage-Android.apk) · [**macOS 2.0.0 · ZIP**](https://github.com/kslive/sage/releases/download/v2.0.0/Sage-2.0.0.zip) · [Build from source](#build-from-source)
 
-macOS 15+ · Apple Silicon and Intel · English and Russian
+Android 9+ · macOS 15+ on Apple Silicon and Intel · English and Russian
 
 </div>
+
+Open a local folder on your Mac or keep your Markdown files in a GitHub repository to edit them on both devices.
+
+## Android
+
+![Sage on an Android tablet showing folders, a project checklist and links to related notes](docs/screenshots/android-tablet-en.png)
+
+1. [Install the APK](https://github.com/kslive/sage/releases/download/android-v0.1.2/Sage-Android.apk) on a phone or tablet. If you already have Sage for Android, install it over the existing app to keep local edits.
+2. Paste a fine-grained GitHub token for your notes repository. Give it **Contents** read and write access for two-way sync. The repository needs at least one commit. If the token opens several repositories, choose one.
+3. Edit offline, search across notes or follow a `[[wiki link]]`. In **Settings → GitHub**, review pending edits and recent commits. Sync on change, every five minutes, hourly or manually. Timers run while Sage is open and catch up when you return.
+
+Sage for Android works independently of a Mac. AI, chat and dictation are Mac features. Use **Settings → Updates** to check for new Android builds. Android asks before installing one.
+
+[Android release notes](https://github.com/kslive/sage/releases/tag/android-v0.1.2) · [SHA-256](https://github.com/kslive/sage/releases/download/android-v0.1.2/Sage-Android.apk.sha256) · [Sync, limits and build instructions](android/README.md)
+
+## macOS
+
+[Download Sage 2.0.0](https://github.com/kslive/sage/releases/download/v2.0.0/Sage-2.0.0.zip) · [Mac release notes](https://github.com/kslive/sage/releases/tag/v2.0.0)
 
 Open an existing folder of Markdown files or start with an empty one. Write in the editor, search across folders, and ask Sage to work with a note, a folder, or the whole vault. Your notes stay on disk as ordinary `.md` files.
 
@@ -51,7 +69,7 @@ shasum -a 256 ~/Downloads/Sage-2.0.0.zip
 
 ## Build from source
 
-The current app lives in `rust/`. The repository includes the Kit crates, the compiled CodeMirror editor and the app resources. The Swift project at the root belongs to the 1.x generation. See the [architecture and release checks](docs/rust-port/ARCHITECTURE.md).
+For Android, see the [build and test guide](android/README.md#build-and-test). The current Mac app lives in `rust/`. The repository includes the Kit crates, the compiled CodeMirror editor and the app resources. The Swift project at the root belongs to the 1.x generation. See the [architecture and release checks](docs/rust-port/ARCHITECTURE.md).
 
 Use an Apple Silicon Mac with the macOS SDK, Xcode Command Line Tools, Rust 1.100 or newer via rustup, CMake and Ninja. From the repository root, build a separate development app with the following commands.
 
